@@ -818,6 +818,7 @@ export default function Home() {
           email: String(formData.get('email') ?? '').trim(),
           company: String(formData.get('company') ?? '').trim(),
           message: String(formData.get('message') ?? '').trim(),
+          website: String(formData.get('website') ?? ''),
           locale,
           altcha,
         }),
@@ -1389,6 +1390,20 @@ export default function Home() {
                     minLength={10}
                     maxLength={5000}
                     required
+                  />
+                </div>
+                {/* Honeypot: hidden from people and screen readers, so only a
+                    form-filling bot puts anything in it. The endpoint drops
+                    any message where it is not empty. */}
+                <div className="sr-only" aria-hidden="true">
+                  <label htmlFor="website">Website</label>
+                  <input
+                    id="website"
+                    name="website"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    maxLength={500}
                   />
                 </div>
               </div>
