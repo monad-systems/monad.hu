@@ -2,8 +2,8 @@
 title: 'Hol álljon az ember: mit végezhetnek el az agentek nélkülünk'
 date: '2026-12-02'
 image: '/images/posts/human-on-the-loop-agent-autonomy.jpg'
-lead: "A kódoló agentekkel lépésről lépésre ki lehet venni az embert a szoftverfejlesztés folyamatából. Hogy egy feladat mellől elvehető-e a felügyelet, az a feladattól függ: automatikusan ellenőrizhető-e az eredmény, mekkora kárt okozhat egy hiba, és mibe kerül visszavonni. Az üzleti szoftverek többségénél ez azt jelenti, hogy néhány rögzített ponton továbbra is ember dönt."
-metaDescription: "Human in the loop, on the loop vagy out of the loop: hogyan döntsük el, hogy melyik fejlesztési munkát végezhetik AI-agentek felügyelet nélkül. A három kérdés, amelyet minden feladatnál érdemes feltenni, mit kell tudnia a platformnak, mielőtt elvesszük a felügyeletet, és hogyan előzhető meg, hogy a jóváhagyás formalitássá váljon."
+lead: "A kódoló agentekkel lépésről lépésre ki lehet venni az embert a szoftverfejlesztés folyamatából. Hogy egy feladat futhat-e felügyelet nélkül, az a feladattól függ: automatikusan ellenőrizhető-e az eredmény, mekkora kárt okozhat egy hiba, és mibe kerül visszavonni. Az üzleti szoftverek többségénél ez azt jelenti, hogy néhány rögzített ponton továbbra is ember dönt."
+metaDescription: "Human in the loop, on the loop vagy out of the loop: hogyan döntsük el, hogy melyik fejlesztési munkát végezhetik AI-agentek felügyelet nélkül. A három kérdés, amelyet minden feladatnál érdemes feltenni, mit kell tudnia a platformnak, mielőtt egy feladatot felügyelet nélkül kezdünk futtatni, és hogyan előzhető meg, hogy a jóváhagyás formalitássá váljon."
 tags:
     - Agentic development
     - Software factory
