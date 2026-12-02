@@ -6,7 +6,19 @@
     <description>Engineering insights on architecture, API design-first delivery, and backend platform development.</description>
     <language>en</language>
     <atom:link href="https://monad.hu/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Wed, 21 Oct 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Where the Human Stands: Deciding What Agents May Do Without You</title>
+      <link>https://monad.hu/posts/human-on-the-loop-agent-autonomy</link>
+      <guid isPermaLink="true">https://monad.hu/posts/human-on-the-loop-agent-autonomy</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Coding agents let a team take people out of software delivery one step at a time. Whether a piece of work can lose its supervisor depends on the work: can a machine check the result, how far can a mistake travel, and what does it cost to undo. For most business software, that leaves a person deciding at a few fixed points.</description>
+      <category>Agentic Development</category>
+      <category>Software Factory</category>
+      <category>Human in the Loop</category>
+      <category>Platform Engineering</category>
+      <category>AI Governance</category>
+    </item>
     <item>
       <title>Architecture Review Before Modernization: What to Look at in a Legacy Platform</title>
       <link>https://monad.hu/posts/architecture-review-before-modernization</link>
