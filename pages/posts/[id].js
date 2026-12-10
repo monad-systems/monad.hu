@@ -237,7 +237,13 @@ export default function PostPage({ postData }) {
           // The cover repeats the title, so screen readers skip it.
           <picture>
             {postData.imageWebp ? (
-              <source srcSet={postData.imageWebp} type="image/webp" />
+              <source
+                srcSet={postData.imageWebpSrcSet || postData.imageWebp}
+                // The cover spans the article, which is the viewport minus
+                // its 24px side padding.
+                sizes="calc(100vw - 48px)"
+                type="image/webp"
+              />
             ) : null}
             <img
               className="blog-post__cover"
