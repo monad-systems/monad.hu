@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { useEffect } from 'react';
 import { useRouter } from 'next/router';
-import HeroFabric from '../../components/HeroFabric';
+import HeroStack from '../../components/HeroStack';
 import Layout from '../../components/Layout';
 import { LOCALES, useTranslation } from '../../lib/i18n';
 
@@ -612,8 +612,7 @@ export default function PlatformModernizationReview() {
         className="relative overflow-hidden"
         style={{ paddingTop: '8rem', paddingBottom: '6.5rem' }}
       >
-        <HeroFabric />
-        <div className="hero-scrim" />
+        <HeroStack />
         <div className="site-container relative z-10">
           <div style={{ maxWidth: '720px' }}>
             <div className="section-eyebrow">{copy.heroEyebrow}</div>

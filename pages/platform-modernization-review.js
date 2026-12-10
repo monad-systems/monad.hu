@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import HeroFabric from '../components/HeroFabric';
+import HeroStack from '../components/HeroStack';
 import Layout from '../components/Layout';
 
 /* ── Inline Icons ── */
@@ -259,8 +259,7 @@ export default function PlatformModernizationReview() {
         className="relative overflow-hidden"
         style={{ paddingTop: '8rem', paddingBottom: '6.5rem' }}
       >
-        <HeroFabric />
-        <div className="hero-scrim" />
+        <HeroStack />
         <div className="site-container relative z-10">
           <div style={{ maxWidth: '720px' }}>
             <div className="section-eyebrow">First Engagement</div>

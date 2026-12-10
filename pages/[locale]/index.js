@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/router';
 
 import AltchaWidget from '../../components/AltchaWidget';
-import HeroFabric from '../../components/HeroFabric';
+import HeroStack from '../../components/HeroStack';
 import Layout from '../../components/Layout';
 import { LOCALES, useTranslation } from '../../lib/i18n';
 import { organizationJsonLd, webSiteJsonLd } from '../../lib/site';
@@ -863,8 +863,7 @@ export default function Home() {
     >
       {/* ── Hero ── */}
       <section className="hero-section relative flex items-center overflow-hidden">
-        <HeroFabric />
-        <div className="hero-scrim" />
+        <HeroStack />
 
         <div className="site-container hero-inner relative z-10 w-full">
           <div className="hero-content max-w-3xl">
