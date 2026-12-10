@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { useState } from 'react';
 
-import HeroFabric from '../../components/HeroFabric';
+import HeroStack from '../../components/HeroStack';
 import Layout from '../../components/Layout';
 import { SITE_URL, getCanonicalUrl, organizationJsonLd } from '../../lib/site';
 
@@ -340,8 +340,7 @@ export default function LocalAutomation() {
         className="relative overflow-hidden"
         style={{ paddingTop: '8rem', paddingBottom: '6.5rem' }}
       >
-        <HeroFabric />
-        <div className="hero-scrim" />
+        <HeroStack />
         <div className="site-container relative z-10">
           <div style={{ maxWidth: '760px' }}>
             <div className="section-eyebrow">
