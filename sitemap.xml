@@ -52,6 +52,20 @@
     <loc>https://monad.hu/hu/helyi-automatizalas</loc>
   </url>
   <url>
+    <loc>https://monad.hu/posts/checks-inside-the-agent-loop</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://monad.hu/posts/checks-inside-the-agent-loop" />
+    <xhtml:link rel="alternate" hreflang="hu" href="https://monad.hu/hu/posts/checks-inside-the-agent-loop" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://monad.hu/posts/checks-inside-the-agent-loop" />
+  </url>
+  <url>
+    <loc>https://monad.hu/hu/posts/checks-inside-the-agent-loop</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://monad.hu/posts/checks-inside-the-agent-loop" />
+    <xhtml:link rel="alternate" hreflang="hu" href="https://monad.hu/hu/posts/checks-inside-the-agent-loop" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://monad.hu/posts/checks-inside-the-agent-loop" />
+  </url>
+  <url>
     <loc>https://monad.hu/posts/human-on-the-loop-agent-autonomy</loc>
     <lastmod>2026-12-02</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://monad.hu/posts/human-on-the-loop-agent-autonomy" />

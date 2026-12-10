@@ -6,7 +6,19 @@
     <description>Engineering insights on architecture, API design-first delivery, and backend platform development.</description>
     <language>en</language>
     <atom:link href="https://monad.hu/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Wed, 02 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Tokens In, Tokens Out, or What the Loop Adds</title>
+      <link>https://monad.hu/posts/checks-inside-the-agent-loop</link>
+      <guid isPermaLink="true">https://monad.hu/posts/checks-inside-the-agent-loop</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
+      <description>In this article, an agent means a language model together with its harness. The harness is a program that runs the model in a loop and carries out what it asks for. The same loop is also where checks can go. We describe what our own software factory checks between steps, at which step the loop paid off, and what the run data showed.</description>
+      <category>Agentic Development</category>
+      <category>Software Factory</category>
+      <category>Agent Harness</category>
+      <category>Guardrails</category>
+      <category>Platform Engineering</category>
+    </item>
     <item>
       <title>Where the Human Stands: Deciding What Agents May Do Without You</title>
       <link>https://monad.hu/posts/human-on-the-loop-agent-autonomy</link>
