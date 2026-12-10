@@ -4,22 +4,8 @@ import Layout from '../../components/Layout';
 import { LOCALES, useTranslation } from '../../lib/i18n';
 
 // The privacy notice. Every statement here describes how the site actually
-// works, checked on 2026-10-13 against the code and the published build:
-//   - the site sets no cookies and loads nothing from third parties except
-//     the two endpoints below (fonts and images are served from monad.hu);
-//   - the contact form posts to contact.monad.hu, a Scaleway Serverless
-//     Function in fr-par (monad-systems/monad.hu-contact), which emails the
-//     message through Scaleway Transactional Email to hello@monad.hu, a
-//     Google Workspace mailbox; the visitor's address is used in memory for
-//     rate limiting and not stored;
-//   - analytics is self-hosted Umami on analytics-dev (monad-systems/infra,
-//     ADR-0008), reached through Cloudflare at stats-dev.monad.systems, with
-//     encrypted backups kept 30 days in Scaleway Object Storage (nl-ams),
-//     and visit data deleted after 25 months by the stack's `retention`
-//     service (infra ADR-0008 section 8);
-//   - the language choice is kept in localStorage only when a visitor
-//     switches language.
-// Change this page when any of those changes.
+// works. Change this page when the contact form, analytics, hosting or anything
+// the site stores in the browser changes.
 const LAST_UPDATED = { en: '13 October 2026', hu: '2026. október 13.' };
 
 const CONTROLLER = {

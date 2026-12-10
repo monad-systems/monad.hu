@@ -117,13 +117,6 @@ requests. The widget solves a short puzzle in Web Workers while the visitor
 fills in the form, and the form posts the result together with the message to
 the contact endpoint, which issues and verifies the challenges.
 
-The proof-of-work makes each message cost a few seconds of CPU, but scripts can
-pay that too. The form also carries a `website` honeypot field, hidden from
-people and screen readers, and the endpoint silently drops a message when it
-is filled in, as well as other messages that look automated. Deploy the
-endpoint's support for the field before a site build that sends it: the
-endpoint rejects fields it does not know.
-
 The endpoint is not part of this repository. The site only needs its public
 base URL at build time:
 
