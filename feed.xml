@@ -6,7 +6,19 @@
     <description>Engineering insights on architecture, API design-first delivery, and backend platform development.</description>
     <language>en</language>
     <atom:link href="https://monad.hu/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Thu, 10 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>What the Compiler Won&apos;t Let Through, or Who We Write Code For</title>
+      <link>https://monad.hu/posts/what-the-compiler-rejects</link>
+      <guid isPermaLink="true">https://monad.hu/posts/what-the-compiler-rejects</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <description>If agents write the code, does it still matter how comfortable a language is for people to write and read? We look at what the Rust compiler caught in a large rewrite done with agents, and what it let through. We also describe what we leave to types, property-based tests and CI in our own TypeScript code, and what remains for review.</description>
+      <category>Agentic Development</category>
+      <category>Code Quality</category>
+      <category>Type Systems</category>
+      <category>Property-based Testing</category>
+      <category>Code Review</category>
+    </item>
     <item>
       <title>Tokens In, Tokens Out, or What the Loop Adds</title>
       <link>https://monad.hu/posts/checks-inside-the-agent-loop</link>
