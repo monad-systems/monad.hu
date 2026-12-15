@@ -452,7 +452,7 @@ export default function Home() {
           {
             title: 'Architektúra és megvalósítás egy kézben',
             description:
-              'Nem csak diagramokat rajzolunk: megtervezzük és élesbe is visszük a rendszert.',
+              'A rendszert megtervezzük, és élesbe is visszük.',
           },
           {
             title: 'Pragmatikus modernizáció',
@@ -660,7 +660,7 @@ export default function Home() {
         contactBotCheckFailed:
           'A spamellenőrzés nem sikerült. Kérjük, próbálja újra.',
         altchaNote:
-          'Spamvédelem: az ALTCHA rövid számítást végez a böngészőjében. Nincs süti, nincs követés, nincs harmadik fél.',
+          'Spamvédelem: az ALTCHA rövid számítást végez a böngészőjében. Nem használ sütit, nem követi Önt, és nem küld adatot harmadik félnek.',
         privacyNote: 'Adatait csak a válaszadáshoz használjuk. Részletek:',
         privacyLink: 'adatkezelési tájékoztató',
       }
@@ -962,11 +962,11 @@ export default function Home() {
                     lineHeight: 1.6,
                   }}
                 >
-                  Egy délelőtt alatt az Önök telephelyén felmérjük, mennyi
-                  papírmunkát lehet automatizálni Önöknél, és néhány napon belül
-                  már használható eszköz van a kezükben a folyamataik
-                  gördülékenyebb működéséhez. Számlák, szállítólevelek,
-                  rendelések. Az ár az első évi megtakarítás kétharmada.
+                  Egy délelőtt alatt a helyszínen felmérjük, mennyi papírmunkát
+                  lehet automatizálni Önöknél, és néhány napon belül már
+                  használható eszköz van a kezükben a folyamataik gördülékenyebb
+                  működéséhez. Számlák, szállítólevelek, rendelések. Az ár az
+                  első évi megtakarítás kétharmada.
                 </p>
               </div>
               <Link
