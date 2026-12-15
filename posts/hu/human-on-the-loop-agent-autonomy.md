@@ -22,11 +22,11 @@ A második esetben a hibajelentés ticketként érkezik. Az agent egy elbukó te
 
 A harmadik esetben a változás mergelődik és élesedik, amint a checkek átmennek. A mérnök a heti összefoglalóból értesül róla.
 
-Erre a három helyzetre már a kódoló agentek előtt is volt elnevezés. A Human Rights Watch 2012-es *Losing Humanity* című jelentése három csoportba sorolta az automatizált fegyvereket. A „human in the loop” rendszer csak emberi parancsra cselekszik. A „human on the loop” rendszer önállóan cselekszik, de a felügyelője felülbírálhatja. A „human out of the loop” rendszer emberi közreműködés nélkül működik. A fogalmakat nem szó szerint vesszük át. A szoftverfejlesztésben az „on the loop” helyzet általában jóváhagyási kaput jelent: a munka ember nélkül is elkészül, a kiadáshoz viszont ember kell.
+Erre a három helyzetre már a kódoló agentek előtt is volt elnevezés. A Human Rights Watch 2012-es *Losing Humanity* című jelentése három csoportba sorolta az automatizált fegyvereket. A „human in the loop” rendszer csak emberi parancsra cselekszik. A „human on the loop” rendszer önállóan cselekszik, de a felügyelője felülbírálhatja. A „human out of the loop” rendszer emberi közreműködés nélkül működik. A fogalmakat nem szó szerint vesszük át. A szoftverfejlesztésben az „on the loop” helyzet általában jóváhagyási kaput jelent, vagyis a munka ember nélkül is elkészül, a kiadáshoz viszont ember kell.
 
 A cikkben röviden úgy írjuk, hogy az ember a loopban van, a loop fölött áll, vagy a loopon kívül marad. A munkát ennek megfelelően kézinek, jóváhagyásosnak vagy felügyelet nélkülinek nevezzük.
 
-Maga a kérdés még korábbra vezethető vissza: azt, hogy mi történik azzal, aki automatizált rendszert felügyel, az 1980-as évek eleje óta kutatják. Erre a cikk végén visszatérünk.
+Maga a kérdés még régebbi, hiszen az 1980-as évek eleje óta kutatják, mi történik azzal, aki automatizált rendszert felügyel. Erre a cikk végén visszatérünk.
 
 ## Az ember helye a feladattól függ
 
@@ -71,11 +71,11 @@ flowchart TD
 
 A szokásos fejlesztési munkát a három kérdéssel elég egyértelműen három csoportra lehet osztani.
 
-Felügyelet nélkül szűk körű, ismétlődő munka futhat. Ilyenek a függőségek patchfrissítései, ha megbízunk a tesztekben, a formázási és lintjavítások, valamint az API-kliensek újragenerálása egy contract változása után. Ilyen a riasztások első szűrése is, ha az egyetlen kimenete egy besorolt ticket. Ide tartozik az az ütemezett átvizsgálás is, amely megállapításokat rögzít, de semmit nem módosít. Mindegyiknél vagy automatizmus ellenőrzi a kimenetet, vagy a kimenet maga is csak javaslat, amelyet később ember olvas el. A függőségfrissítéshez agent sem kell: egy szokványos frissítőbot megnyitja a pull requestet, és a változás mergelődik, ha a CI zöld. Agentre csak akkor van szükség, ha a frissítés eltör valamit.
+Felügyelet nélkül szűk körű, ismétlődő munka futhat. Ilyenek a függőségek patchfrissítései, ha megbízunk a tesztekben, a formázási és lintjavítások, valamint az API-kliensek újragenerálása egy contract változása után. Ilyen a riasztások első szűrése is, ha az egyetlen kimenete egy besorolt ticket. Ide tartozik az az ütemezett átvizsgálás is, amely megállapításokat rögzít, de semmit nem módosít. Mindegyiknél vagy automatizmus ellenőrzi a kimenetet, vagy a kimenet maga is csak javaslat, amelyet később ember olvas el. A függőségfrissítéshez agent sem kell, mert egy szokványos frissítőbot megnyitja a pull requestet, és a változás mergelődik, ha a CI zöld. Agentre csak akkor van szükség, ha a frissítés eltör valamit.
 
 A termékfejlesztés nagy része jóváhagyásos marad: feature-ök, hibajavítások, refaktorálások, minden, ami az üzleti logikát érintő pull requesttel végződik. Automatikusan ellenőrizhető, hogy a tesztek átmennek-e, az viszont nem, hogy a tesztek azt írják-e le, amit az ügyfél kért.
 
-Ezt a különbséget egyszer megmértük a saját kódunkon. Egy kis feladathoz, egy szintaxisellenőrzőhöz szándékosan két hiányos implementációt írtunk: az első csak exportálta a megfelelő függvényeket, de semmit nem ellenőrzött. Mégis mindkettő átment a repó tesztjein, a típusellenőrzésen és a linteren. Egy külön, a repón kívül írt, 25 black-box checkből álló készlet az elsőt 7, a másodikat 6 ponton buktatta el, a teljes implementációt pedig mind a 25-ön átengedte.
+Ezt a különbséget egyszer megmértük a saját kódunkon. Egy kis feladathoz, egy szintaxisellenőrzőhöz szándékosan két hiányos implementációt írtunk. Az első csak exportálta a megfelelő függvényeket, de semmit nem ellenőrzött. Mégis mindkettő átment a repó tesztjein, a típusellenőrzésen és a linteren. Egy külön, a repón kívül írt, 25 black-box checkből álló készlet az elsőt 7, a másodikat 6 ponton buktatta el, a teljes implementációt pedig mind a 25-ön átengedte.
 
 Kézi munka kevés marad. Ide tartoznak az éles adatokon futó sémamigrációk, az árazási, adózási és bérszámfejtési szabályok változásai, a jogosultsági modellek, valamint minden, aminek szerződéses vagy jogi következménye van. Ezeket drága visszavonni, és egy hiba többnyire sok mindent érint, ezért senkit nem lep meg, hogy ezeket ember végzi.
 
@@ -85,7 +85,7 @@ A feladatok besorolása lassan változik, és egy jobb modell önmagában nem v�
 
 Ahhoz, hogy a kézi munkából jóváhagyásos legyen, az kell, amiről [az építőelemekről szóló korábbi cikkünkben](/hu/posts/building-blocks-ai-native-development) írtunk: a munka előtt megírt elfogadási kritériumok, ember által jóváhagyott terv és olyan review, amely az eredményt a kritériumokhoz méri. Ezek nélkül a jóváhagyó csak egy diffet lát, és nincs mihez mérnie.
 
-Közülük kettő a legfontosabb. A célt olyan pontosan kell megfogalmazni, hogy egyértelmű legyen, mikor készült el a munka, az implementációról pedig bizonyítani kell, hogy teljesíti. Hogy mi számít bizonyítéknak, az a feladattól függ: a tesztek és a checkek eredménye mellett egy UI-feladatnál például egy screenshot is jó bizonyíték. Az agent a bizonyítékot a változással együtt adja át, hogy a jóváhagyónak ne egy összefoglalónak kelljen hinnie.
+Közülük kettő a legfontosabb. A célt olyan pontosan kell megfogalmazni, hogy egyértelmű legyen, mikor készült el a munka, az implementációról pedig bizonyítani kell, hogy teljesíti. Hogy mi számít bizonyítéknak, az a feladattól függ. A tesztek és a checkek eredménye mellett egy UI-feladatnál például egy screenshot is jó bizonyíték. Az agent a bizonyítékot a változással együtt adja át, hogy a jóváhagyónak ne egy összefoglalónak kelljen hinnie.
 
 Ahhoz, hogy a jóváhagyásos munka felügyelet nélkül fusson, ennél többet kell a platformra költeni.
 
@@ -130,12 +130,12 @@ Az a mérnök, aki egész nap agentek által írt terveket hagy jóvá, ugyanebb
 - a jóváhagyó egy nappal később nem tudja megmondani, hogy mire való volt a változás
 - az incidensek jóváhagyott változásokra vezethetők vissza
 
-A megoldások mind csökkentik a döntések számát, és javítják az egyes döntések minőségét. A triviális jóváhagyásokat szüntessük meg: az érintett feladatokat a szükséges platformtámogatás megteremtése után futtassuk felügyelet nélkül. A jóváhagyó egy képernyőn lássa a kritériumokat, a tervet és a checkek eredményét. Ne mindig ugyanaz hagyjon jóvá. A mérnökök pedig a munka egy részét szándékosan végezzék kézzel, hogy továbbra is ismerjék a rendszernek azokat a részeit, amelyekhez terveket hagynak jóvá.
+A megoldások mind csökkentik a döntések számát, és javítják az egyes döntések minőségét. A triviális jóváhagyásokat szüntessük meg, és az érintett feladatokat a szükséges platformtámogatás megteremtése után futtassuk felügyelet nélkül. A jóváhagyó egy képernyőn lássa a kritériumokat, a tervet és a checkek eredményét. Ne mindig ugyanaz hagyjon jóvá. A mérnökök pedig a munka egy részét szándékosan végezzék kézzel, hogy továbbra is ismerjék a rendszernek azokat a részeit, amelyekhez terveket hagynak jóvá.
 
 ## Kezdjük egyetlen feladattal
 
 Ehhez nem kell külön projekt. Írjuk össze, hogy milyen munkát végez ismétlődően a csapat, tegyük fel a három kérdést, és válasszuk ki azt az egy feladatot, amelyiknél a legegyértelműbbek a válaszok. Tegyük felügyelet nélkülivé úgy, hogy a naplózás és a költségplafon már előtte meglegyen, és egy hónapig olvassuk el naponta, hogy mit csinált a job. Ha a hónap unalmas volt, jöhet a második feladat.
 
-Azok a csapatok kerülnek bajba, amelyek fordítva csinálják: először az embert veszik ki, és utólag derül ki, hogy melyik check hiányzott.
+Azok a csapatok kerülnek bajba, amelyek először az embert veszik ki a folyamatból, és csak utólag veszik észre, hogy melyik check hiányzott.
 
 Ha nem világos, hogy mennyire lehet megbízni egy meglévő rendszer checkjeiben, a [kéthetes architektúrareview-ban](/hu/platform-modernization-review) a delivery pipeline-t is átnézzük, a 90 napos roadmapben pedig leírjuk, hogy mivel érdemes kezdeni.

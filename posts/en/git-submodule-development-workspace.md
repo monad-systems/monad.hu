@@ -18,11 +18,11 @@ tags:
 
 A monorepo makes one kind of work easy. A developer changes a shared library and the application that uses it in one checkout and one commit. The package manager links local packages for free, and nobody publishes anything to try an idea.
 
-The costs arrive elsewhere. CI has to work out which of fifty packages a change affects. Packages tend to release together, or need tooling to version them separately. Access is all or nothing: a contractor who needs one service can read all of them. A package that should be shared with a client or published as open source first has to be extracted from a history it was never meant to leave.
+The costs arrive elsewhere. CI has to work out which of 50 packages a change affects. Packages tend to release together, or need tooling to version them separately. Access is all or nothing, so a contractor who needs one service can read all of them. A package that should be shared with a client or published as open source first has to be extracted from a history it was never meant to leave.
 
 Separate repositories invert the trade. Each repository has its own pipeline, release cadence, permissions, and owner. Then a developer needs to change a library and see the effect in an application, and the loop becomes publish a prerelease, bump the consumer, install, test, repeat. The usual shortcut is a hand-made symlink between checkouts, which works until it silently points at the wrong directory.
 
-Most teams pick one layout and live with its costs. A third arrangement keeps every repository independent and borrows only the part of the monorepo that developers miss, the local one.
+Most teams pick one layout and live with its costs. There is a third arrangement, though, which keeps every repository independent and borrows only the convenience of local development from the monorepo, since that is what developers miss.
 
 ## The workspace exists only on developer machines
 
@@ -30,9 +30,7 @@ Every package and every application is a complete repository. It installs, build
 
 A separate, thin workspace repository adds each of those repositories as a git submodule. Next to the submodules it holds one file that tells the package manager which directories are local packages. Inside the workspace, a dependency whose name and range match a local package resolves to that directory through a symlink. A change saved in the library is visible to the application immediately.
 
-Outside the workspace there is no such file. The repository's own CI, the release build, the container image, and production all see a single repository, so the same manifest resolves to the version published in the registry.
-
-The manifest does not change between the two contexts. Only the resolution does.
+Outside the workspace there is no such file. The repository's own CI, the release build, the container image, and production all see a single repository, so the manifest resolves to the version published in the registry. The manifest itself is the same inside and outside the workspace.
 
 ## Visual: one manifest, two resolutions
 
@@ -63,7 +61,7 @@ Go reaches the same split by design. A `go.work` file found in a parent director
 
 ## What the workspace repository contains
 
-Very little, and none of it ships.
+The workspace repository holds very few files, and none of them ships.
 
 ```text
 workspace/
@@ -101,7 +99,7 @@ Submodules can also be initialised selectively. Someone working on two services 
 
 Git records a specific commit for every submodule. In a repository that builds from submodules, those pointers are critical. In this workspace nothing builds from them, so they only decide what a fresh clone starts from.
 
-One habit needs teaching. After `git submodule update`, each submodule sits on a detached commit rather than a branch. Commits made there are easy to lose. Start every piece of work inside a member with `git switch -c <branch>`, exactly as in a standalone clone, and push from inside that member.
+Everyone does need to know that after `git submodule update`, each submodule sits on a detached commit rather than a branch, and commits made there are easy to lose. So start every piece of work inside a member with `git switch -c <branch>`, exactly as in a standalone clone, and push from inside that member.
 
 For the same reason, refresh the members by pulling their branches, not by moving them to the recorded commits. Setting `branch = main` for each submodule in `.gitmodules` documents which branch a member follows, and one command brings all of them up to date:
 
@@ -109,7 +107,7 @@ For the same reason, refresh the members by pulling their branches, not by movin
 git submodule foreach 'git switch main && git pull --ff-only'
 ```
 
-Update the pointers in the workspace repository on a schedule, or let a bot do it. They give a new clone its starting point. What ships is recorded in the registry and in each repository's lockfile.
+Update the pointers in the workspace repository on a schedule, or let a bot do it. They only give a new clone its starting point. What ships is recorded in the registry and in each repository's lockfile.
 
 ## Semver decides when the link happens
 
@@ -119,7 +117,7 @@ While a library receives fixes and backwards-compatible features, its manifest s
 
 When the library makes a breaking change and its version moves to 3.0.0, the same application no longer matches. The workspace installs 2.x from the registry for it, and the application keeps working against the version it declared. To adopt 3.0.0, someone changes the application's range on purpose. The workspace never lets an application consume a breaking change that its manifest has not agreed to, which is the same guarantee production has.
 
-Prerelease versions need care: `2.5.0-beta.1` does not satisfy `^2.4.0` under semver rules, so a library carrying a prerelease tag in its manifest stops linking. Keep prerelease numbering in the release process, not in the version a developer works against.
+Prerelease versions need care, because `2.5.0-beta.1` does not satisfy `^2.4.0` under semver rules, so a library carrying a prerelease tag in its manifest stops linking. Keep prerelease numbering in the release process, not in the version a developer works against.
 
 ## A change that crosses repositories
 
@@ -130,7 +128,7 @@ Suppose an application needs a new option in a shared library.
 3. In the application repository, raise the dependency to `^2.5.0`, or let a dependency bot open that pull request. The lockfile is regenerated in the application repository itself.
 4. The application's CI installs 2.5.0 from the registry and runs. Merge and deploy.
 
-The cost is the atomic commit. A library change and its consumer change land as two pull requests in order. In exchange, every consumer moves to the new version when it chooses to, and each step is verified against published artifacts rather than against whatever happened to be on a developer's disk. A monorepo commit is atomic, but the deployments that follow it rarely are, so the ordering problem exists there too; it is just less visible.
+You do have to give up the atomic commit, since a library change and its consumer change land as two separate pull requests, one after the other. In exchange, every consumer moves to the new version when it chooses to, and each step is verified against published artifacts rather than against whatever happened to be on a developer's disk. A monorepo commit is atomic, but the deployments that follow it rarely are, so the ordering problem exists there too; it is just less visible.
 
 ## Where it goes wrong
 
@@ -160,7 +158,7 @@ If your packages already live in separate repositories:
 4. Make each repository's standalone CI a required check, and run installs there with a frozen lockfile.
 5. Add the remaining repositories once the first pair has gone through a full release cycle.
 
-If you are starting from a monorepo, the same test tells you which packages are ready to leave: the ones that already install, build, and test on their own.
+If you are starting from a monorepo, the same test tells you which packages can already move to their own repository. Those are the ones that install, build, and test on their own today.
 
 The workspace is a development tool. Releases and deployments still come from each repository and from the registry, so a broken workspace slows down local work without affecting what ships.
 

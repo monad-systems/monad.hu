@@ -18,21 +18,19 @@ tags:
 
 A monorepo egyfajta munkát nagyon megkönnyít. A fejlesztő egy checkoutban, egy commitban módosíthat egy közös library-t és az azt használó alkalmazást. A package manager magától összelinkeli a helyi package-eket, és egy ötlet kipróbálásához senkinek nem kell semmit publikálnia.
 
-A költség máshol jelentkezik. A CI-nak ki kell találnia, hogy ötven package közül melyiket érinti egy változás. A package-ek hajlamosak együtt release-elődni, vagy külön eszköz kell a független verziózásukhoz. A hozzáférés a mindent vagy semmit elvén működik: az a külsős, akinek egy service kell, mindegyiket olvashatja. Ha egy package-et meg akarunk osztani egy ügyféllel, vagy open source-ként ki akarjuk adni, előbb le kell választani egy olyan historyról, amelyből soha nem tervezték kiemelni.
+A költség máshol jelentkezik. A CI-nak ki kell találnia, hogy 50 package közül melyiket érinti egy változás. A package-ek hajlamosak együtt release-elődni, vagy külön eszköz kell a független verziózásukhoz. A hozzáférés a mindent vagy semmit elvén működik, vagyis az a külsős, akinek egy service kell, mindegyiket olvashatja. Ha egy package-et meg akarunk osztani egy ügyféllel, vagy open source-ként ki akarjuk adni, előbb le kell választani egy olyan historyról, amelyből soha nem tervezték kiemelni.
 
 A külön repók fordítva osztják el a terhet. Minden repónak saját pipeline-ja, release-ütemezése, jogosultságai és gazdája van. Aztán módosítani kell egy library-t és megnézni a hatását egy alkalmazásban, és a kör így néz ki: prerelease publikálása, a consumer verziójának emelése, telepítés, teszt, és elölről. A szokásos kerülőmegoldás kézzel készített symlink a két checkout között, ami addig működik, amíg csendben rossz könyvtárra nem kezd mutatni.
 
-A legtöbb csapat választ egy felépítést, és együtt él a költségeivel. Van egy harmadik elrendezés is: minden repó független marad, és a monorepóból csak azt a részt vesszük át, amelyik a fejlesztőknek hiányzik: a helyi fejlesztést.
+A legtöbb csapat választ egy felépítést, és együtt él a költségeivel. Van azonban egy harmadik elrendezés is, amelyben minden repó független marad, és a monorepóból csak a helyi fejlesztés kényelmét vesszük át, hiszen a fejlesztőknek ez hiányzik.
 
 ## A workspace csak a fejlesztők gépén létezik
 
-Minden package és minden alkalmazás teljes értékű repó. Önállóan telepíthető, buildelhető, tesztelhető, release-elhető és deployolható. A testvérrepóktól ugyanúgy függ, mint bármelyik külső library-től: név és semvertartomány alapján, egy package registryből.
+Minden package és minden alkalmazás teljes értékű repó. Önállóan telepíthető, buildelhető, tesztelhető, release-elhető és deployolható. A testvérrepóktól ugyanúgy függ, mint bármelyik külső library-től, vagyis név és semvertartomány alapján, egy package registryből.
 
 Egy külön, vékony workspace-repó git submodule-ként tartalmazza ezeket a repókat. A submodule-ok mellett van benne egy fájl, amely megmondja a package managernek, mely könyvtárak helyi package-ek. A workspace-en belül az a függőség, amelynek a neve és a tartománya illeszkedik egy helyi package-re, symlinken keresztül arra a könyvtárra oldódik fel. Amit a library-ben elmentünk, azt az alkalmazás azonnal látja.
 
-A workspace-en kívül ez a fájl nem létezik. A repó saját CI-a, a release build, a container image és az éles környezet egyetlen repót lát, így ugyanaz a manifest a registryben publikált verzióra oldódik fel.
-
-A manifest a két környezetben ugyanaz, csak a feloldás más.
+A workspace-en kívül ez a fájl nem létezik. A repó saját CI-a, a release build, a container image és az éles környezet egyetlen repót lát, így a manifest a registryben publikált verzióra oldódik fel. Maga a manifest a workspace-en belül és kívül ugyanaz.
 
 ## Vizuál: egy manifest, kétféle feloldás
 
@@ -63,7 +61,7 @@ A Go eleve így működik. A szülőkönyvtárban talált `go.work` fájl az ala
 
 ## Mi van a workspace-repóban
 
-Nagyon kevés, és semmi nem kerül belőle élesbe.
+A workspace-repóban nagyon kevés fájl van, és egyik sem kerül élesbe.
 
 ```text
 workspace/
@@ -101,7 +99,7 @@ A submodule-ok szelektíven is inicializálhatók. Aki két service-en dolgozik,
 
 A git minden submodule-hoz egy konkrét commitot rögzít. Egy olyan repóban, amely submodule-okból buildel, ezek a pointerek kritikusak. Ebben a workspace-ben semmi nem buildel belőlük, így csak azt döntik el, honnan indul egy friss klón.
 
-Egy szokást mindenkinek meg kell tanulnia. A `git submodule update` után minden submodule detached commiton áll, nem branchen. Az itt készült commitok könnyen elvesznek. A tagrepón belül minden munkát `git switch -c <branch>` paranccsal kezdjünk, pontosan úgy, mint egy önálló klónban, és a tagrepón belülről pusholjunk.
+Arra viszont mindenkinek figyelnie kell, hogy a `git submodule update` után minden submodule detached commiton áll, nem branchen, és az itt készült commitok könnyen elvesznek. A tagrepón belül ezért minden munkát `git switch -c <branch>` paranccsal kezdjünk, pontosan úgy, mint egy önálló klónban, és a tagrepón belülről pusholjunk.
 
 Ugyanezért a tagrepók frissítésekor a branchüket pulloljuk, és ne álljunk vissza a rögzített commitokra. Ha a `.gitmodules` fájlban minden submodule-nál megadjuk a `branch = main` értéket, dokumentáljuk, melyik branchet követi, és egyetlen paranccsal mindegyiket frissíthetjük:
 
@@ -109,7 +107,7 @@ Ugyanezért a tagrepók frissítésekor a branchüket pulloljuk, és ne álljunk
 git submodule foreach 'git switch main && git pull --ff-only'
 ```
 
-A workspace-repó pointereit frissítsük ütemezetten, vagy bízzuk egy botra. Egy új klón ezekből indul. Hogy mi kerül élesbe, azt a registry és az egyes repók lockfile-ja rögzíti.
+A workspace-repó pointereit frissítsük ütemezetten, vagy bízzuk egy botra. Ezek csak azt adják meg, honnan indul egy új klón. Azt, hogy mi kerül élesbe, a registry és az egyes repók lockfile-ja rögzíti.
 
 ## A semver dönti el, mikor jön létre a link
 
@@ -119,7 +117,7 @@ Amíg egy library javításokat és visszafelé kompatibilis új funkciókat kap
 
 Amikor a library breaking change-et vezet be, és a verziója 3.0.0-ra lép, ugyanennek az alkalmazásnak a tartománya már nem illeszkedik rá. A workspace a 2.x verziót telepíti neki a registryből, az alkalmazás pedig tovább működik azzal a verzióval, amelyet deklarált. A 3.0.0 átvételéhez valakinek szándékosan módosítania kell az alkalmazás tartományát. A workspace soha nem engedi, hogy egy alkalmazás olyan breaking change-et kapjon, amelyet a manifestje nem fogadott el, és élesben is pontosan ugyanez a garancia érvényes.
 
-A prerelease-verziókkal óvatosan kell bánni: a `2.5.0-beta.1` a semver szabályai szerint nem felel meg a `^2.4.0` tartománynak, így az a library, amelynek a manifestjében prerelease tag áll, nem linkelődik többé. A prerelease-számozást tartsuk a release folyamatban, ne abban a verzióban, amelyen a fejlesztő dolgozik.
+A prerelease-verziókkal óvatosan kell bánni, mert a `2.5.0-beta.1` a semver szabályai szerint nem felel meg a `^2.4.0` tartománynak. Emiatt az a library, amelynek a manifestjében prerelease tag áll, nem linkelődik többé. A prerelease-számozást tartsuk a release folyamatban, ne abban a verzióban, amelyen a fejlesztő dolgozik.
 
 ## Repókon átívelő változás
 
@@ -130,7 +128,7 @@ Tegyük fel, hogy egy alkalmazásnak új opció kell egy közös library-ben.
 3. Az alkalmazás repójában `^2.5.0`-ra emeljük a függőséget, vagy egy dependency bot nyitja meg ezt a pull requestet. A lockfile magában az alkalmazás repójában generálódik újra.
 4. Az alkalmazás CI-a a registryből telepíti a 2.5.0-t, és lefut. Merge és deploy.
 
-Az ár: lemondunk az atomi commitról. A library változása és a consumer változása két pull requestként, sorrendben kerül be. Cserébe minden consumer akkor áll át az új verzióra, amikor ő maga dönt így, és minden lépést publikált artifactokon ellenőrzünk, nem azon, ami épp a fejlesztő lemezén volt. Egy monorepo commit atomi, de az utána következő deployok ritkán azok, vagyis a sorrend problémája ott is létezik, csak kevésbé látszik.
+Ezzel le kell mondanunk az atomi commitról, hiszen a library és a consumer változása két külön pull requestben, egymás után kerül be. Cserébe minden consumer akkor áll át az új verzióra, amikor ő maga dönt így, és minden lépést publikált artifactokon ellenőrzünk, nem azon, ami épp a fejlesztő lemezén volt. Egy monorepo commit atomi, de az utána következő deployok ritkán azok, vagyis a sorrend problémája ott is létezik, csak kevésbé látszik.
 
 ## Ahol elromolhat
 
@@ -160,7 +158,7 @@ Ha a package-ek már külön repókban vannak:
 4. Tegyük kötelező checkké minden repó önálló CI-át, és ott frozen lockfile-lal telepítsünk.
 5. A többi repót akkor vegyük fel, amikor az első pár már végigment egy teljes release-cikluson.
 
-Ha monorepóból indulunk, ugyanez a teszt megmutatja, mely package-ek állnak készen a kiköltözésre: azok, amelyek már most is önállóan telepíthetők, buildelhetők és tesztelhetők.
+Ha monorepóból indulunk, ugyanez a teszt megmutatja, mely package-eket lehet külön repóba költöztetni. Ezek azok, amelyek már most is önállóan telepíthetők, buildelhetők és tesztelhetők.
 
 A workspace fejlesztői eszköz. A release-ek és a deployok továbbra is az egyes repókból és a registryből jönnek, így egy elromlott workspace lassítja a helyi munkát, de nem érinti azt, ami élesbe megy.
 

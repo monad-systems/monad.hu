@@ -20,7 +20,7 @@ Sok csapatnál az API-contract még mindig csak mellékterméke a fejlesztésnek
 
 Amíg kicsi a rendszer, ezzel még együtt lehet élni. Platformméretben viszont fékezi a delivery-t.
 
-A spec-first fejlesztés ezeket a döntéseket az implementáció elé hozza. Ha a contract teljes jogú forrásfájl, a design nem marad rejtve a controllerkódban: a csapatok review-zhatják, kódot generálhatnak belőle, és több rendszerben is újrahasznosíthatják.
+A spec-first fejlesztés ezeket a döntéseket az implementáció elé hozza. Ha a contract teljes jogú forrásfájl, a design nem marad rejtve a controllerkódban, így a csapatok review-zhatják, kódot generálhatnak belőle, és több rendszerben is újrahasznosíthatják.
 
 ## A contract a delivery egyik alapja
 
@@ -32,7 +32,7 @@ Ha a határt előre definiáljuk, a csapatoknak nem az implementáció részlete
 
 ## Hogyan működik a code-first a gyakorlatban
 
-A code-first megközelítés gyorsnak tűnik: megírjuk az endpointot, annotáljuk, majd a framework metaadataiból dokumentációt generálunk. Egyes eszközök a DTO-kból vagy a TypeScript-típusokból a sémát is kikövetkeztetik. Ez kényelmes, kis szolgáltatásnál hasznos is, de a designt csak akkor lehet review-zni, amikor már kód lett belőle.
+A code-first megközelítés gyorsnak tűnik. Megírjuk az endpointot, annotáljuk, majd a framework metaadataiból dokumentációt generálunk. Egyes eszközök a DTO-kból vagy a TypeScript-típusokból a sémát is kikövetkeztetik. Ez kényelmes, kis szolgáltatásnál hasznos is, de a designt csak akkor lehet review-zni, amikor már kód lett belőle.
 
 Nagyobb rendszerekben viszont a dokumentáció minősége a framework konvencióin múlik. A generált contract inkább a transport szerkezetét tükrözi, mint a tervezői szándékot. Idővel eltér egymástól a backend- és a frontendmodell, következetlen lesz a sémák újrahasznosítása, duplikálódik a validáció, a klienskönyvtárakban pedig hiányosak a típusok, vagy nincs runtime-ellenőrzés.
 
@@ -40,13 +40,13 @@ A code-first nem eleve rossz választás, csak ilyenkor könnyen az implementác
 
 ## A JSON Schema többre képes, mint amire a legtöbb csapat használja
 
-Sok csapat közvetve már használ JSON Schemát: ott van az OpenAPI-ban, a validációs eszközökben, az űrlapgenerálásban és a konfigurációk ellenőrzésében. Mégis többnyire csak technikai részletnek tartják, nem a rendszerhatárok közös leírásának.
+Sok csapat közvetve már használ JSON Schemát, hiszen ott van az OpenAPI-ban, a validációs eszközökben, az űrlapgenerálásban és a konfigurációk ellenőrzésében. Mégis többnyire csak technikai részletnek tartják, nem a rendszerhatárok közös leírásának.
 
 A modern backendplatformokon a JSON Schema az egyik leghatékonyabb eszköz a rendszerhatárok leírására. Az adatszerkezetek és megkötések géppel olvasható modelljéből API-specifikáció, runtime-validáció, generált típusok, frontendűrlapok, mockok, tesztfixture-ök, contractdiffek és közös platformkönyvtárak is készülhetnek, így a delivery-lánc minden eleme ugyanabból a leírásból dolgozik.
 
 ## Spec-first platformszinten
 
-A legnagyobb hasznát a Fizz-backendplatform építésekor láttuk: ott a spec-first nem szolgáltatásonként eltérő ízlés kérdése volt, hanem a platform része.
+A legnagyobb hasznát a Fizz-backendplatform építésekor láttuk, ahol a spec-first nem szolgáltatásonként eltérő ízlés kérdése volt, hanem a platform része.
 
 Az OpenAPI-dokumentum statikus YAML-fájlként a service forráskódjában van. Handlereket, típusokat és validátorokat generálunk belőle, az AJV pedig a backenden és a frontenden is fut. A CI naprakészen tartja a backend consumerek, a frontendalkalmazások és a tesztek HTTP-klienseit. A tesztek így mockokkal futhatnak, anélkül hogy URL-eket, metódusokat vagy payloadokat kellene beégetni.
 
@@ -81,7 +81,7 @@ A generált kliensek időt takarítanak meg, de a nagyobb előnyük a konziszten
 
 Generált kliensek nélkül a consumerek kézzel másolják le az interfészt. Helyben rakják össze az útvonalakat és a queryparamétereket, emlékezetből választanak HTTP-metódust, az auth headereket pedig kliensenként másként kötik be. A request- és response-típusok gyakran hiányosak, a hibakezelés esetleges, a tesztek beégetett endpointrészleteket tartalmaznak, az eventalapú rendszerekben pedig az egyes komponensek idővel eltérő topicneveket és payloadszerkezeteket használnak.
 
-Ahány másolat, annyi hely, ahol az implementáció és a consumerek eltérhetnek egymástól.
+Minden ilyen másolat újabb hely, ahol az implementáció és a consumerek eltérhetnek egymástól.
 
 Ha a CI gondoskodik róla, hogy a kliensek mindig a friss contractból generálódjanak, az ilyen hibák nagy része eltűnik. A consumerek közvetlenül a contractból generált artifactokat használják.
 
@@ -161,7 +161,7 @@ HTTP-nél legalább láthatók az interfészek: vannak útvonalak, metódusok, s
 
 Az AsyncAPI és a következetesen újrahasznosított sémák láthatóvá teszik ezeket a függőségeket.
 
-Event-driven rendszerekben a kétértelműség veszélyesebb, mert a hibák gyakran késve és szétszórtan jelentkeznek. Egy téves feltételezés nem mindig jár látványos hibával: csendben is hibás működést okozhat a downstream rendszerekben, vagy úgy ronthat el egy integrációt, hogy az okát drága felderíteni.
+Event-driven rendszerekben a kétértelműség veszélyesebb, mert a hibák gyakran késve és szétszórtan jelentkeznek. Egy téves feltételezés nem mindig jár látványos hibával. Csendben is hibás működést okozhat a downstream rendszerekben, vagy úgy ronthat el egy integrációt, hogy az okát drága felderíteni.
 
 Az explicit event contract rögzíti az üzenet payloadját és jelentését, a felelős csapatot, a verziózás módját, a correlation ID-kat, a kompatibilitási szabályokat és a példákat.
 
@@ -231,7 +231,7 @@ Tipikusan akkor bukik meg, ha:
 - hiányoznak a példák
 - gyenge minőségű a generált kód
 - homályosak a verziózási és kompatibilitási szabályok
-- a csapatok a lényegtelen dolgokat is túl aprólékosan modellezik
+- a csapatok a lényegtelen részleteket is túl aprólékosan modellezik
 - senki nem felel a contract életciklusáért
 
 Ott vezessük be a spec-firstet, ahol a contract számít. Tartsuk olvashatónak a sémákat, csak olyan artifactokat generáljunk, amelyek munkát váltanak ki, vagy eltérést előznek meg, a CI-ban tegyük kötelezővé a folyamatot, és a contract review-t vegyük olyan komolyan, mint a design review-t.
@@ -250,6 +250,6 @@ A JSON Schema összekötheti az API designt, a runtime-biztonságot, a kliensgen
 
 A Fizz-backendplatformon ugyanazokra a sémákra épül a backend, a frontend, a tesztek és az admin UI.
 
-Ha már használunk OpenAPI-t, AsyncAPI-t vagy JSON Schemát, a következő lépés: írjuk meg először a contractot, és építsük rá a rendszert.
+Ha már használunk OpenAPI-t, AsyncAPI-t vagy JSON Schemát, a következő lépés az, hogy a contractot az implementáció előtt írjuk meg, és arra építjük a rendszert.
 
-Ha egy meglévő rendszernél nem világos, melyik határon érdemes kezdeni, erre is választ ad a [kéthetes architektúrareview](/hu/platform-modernization-review): a 90 napos roadmap megnevezi, mely contractokat kell elsőként formalizálni.
+Ha egy meglévő rendszernél nem világos, melyik határon érdemes kezdeni, erre is választ ad a [kéthetes architektúrareview](/hu/platform-modernization-review), mert a 90 napos roadmap megnevezi, mely contractokat kell elsőként formalizálni.
