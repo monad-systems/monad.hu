@@ -273,11 +273,11 @@ export default function PlatformModernizationReview() {
     ? {
         pageTitle: 'Architektúrareview — MONAD SYSTEMS',
         pageDescription:
-          'Célzott architektúrareview, amely feltárja a legnagyobb hatású szűk keresztmetszeteket, és konkrét modernizációs roadmapet ad.',
+          'Célzott architektúrareview, amely feltárja a legsúlyosabb szűk keresztmetszeteket, és konkrét modernizációs roadmapet ad.',
         heroEyebrow: 'Első lépés',
         heroTitle: 'Architektúrareview',
         heroLead:
-          'Célzott, senior szakemberek által vezetett review, amely azonosítja a legnagyobb hatású szűk keresztmetszeteket, és konkrét roadmapet ad, hogy a modernizációt ne találgatásra, hanem tényekre építhessék.',
+          'Célzott, senior szakemberek által vezetett review, amely azonosítja a legsúlyosabb szűk keresztmetszeteket, és konkrét roadmapet ad, hogy a modernizációt ne találgatásra, hanem tényekre építhessék.',
         heroPrimaryCta: 'Egyeztető hívás foglalása',
         heroSecondaryCta: 'Így zajlik a review',
         heroNote:
@@ -285,10 +285,10 @@ export default function PlatformModernizationReview() {
         whoEyebrow: 'Kinek szól',
         whoTitle: 'Fordulóponthoz érkezett csapatoknak',
         whoLead:
-          'Azoknak a fejlesztési vezetőknek, akik tudják, hogy változtatni kell, de külső, senior nézőpont kell ahhoz, hogy eldöntsék, hol kezdjék.',
+          'Azoknak a fejlesztési vezetőknek ajánljuk, akik tudják, hogy változtatni kell, de külső, senior nézőpontra van szükségük ahhoz, hogy eldöntsék, hol kezdjék.',
         processTitle: 'Így zajlik a review',
         processLead:
-          'Átlátható, kéthetes folyamat: a csapat pontosan tudja, mi történik, mikor és miért.',
+          'Átlátható, kéthetes folyamat, amelyben a csapat pontosan tudja, mi történik, mikor és miért.',
         notGoodFitTitle: 'Mikor nem jó választás',
         scopeTitle: 'Mi tartozik bele, és mi nem',
         triggersTitle: 'Ismerős valamelyik?',
@@ -345,7 +345,7 @@ export default function PlatformModernizationReview() {
         ],
         notGoodFit: [
           'Korai fázisú, MVP-t építő csapatok',
-          'Egyszerű rendszerek, ahol nincs architekturális nyomás',
+          'Egyszerű rendszerek, amelyeknek az architektúrája nem akadályozza a fejlesztést',
           'Csapatok, amelyek csak plusz fejlesztői kapacitást keresnek',
           'Projektek, ahol elsősorban a legalacsonyabb ár dönt',
         ],
@@ -403,7 +403,7 @@ export default function PlatformModernizationReview() {
             step: '02',
             title: 'A szűk keresztmetszetek feltérképezése',
             detail:
-              'Azonosítjuk azokat a konkrét csatolási pontokat, skálázási korlátokat és üzemeltetési kockázatokat, amelyek ma lassítják a csapatot.',
+              'Azonosítjuk azokat a konkrét csatolási pontokat, skálázási korlátokat és üzemeltetési kockázatokat, amelyek jelenleg lassítják a csapatot.',
           },
           {
             step: '03',
@@ -459,7 +459,7 @@ export default function PlatformModernizationReview() {
         ],
         buyerCommitment: [
           'Egy 30 perces egyeztető hívás a fejlesztési vezetéssel',
-          'Három–öt stakeholderinterjú az első héten',
+          '3–5 stakeholderinterjú az első héten',
           'Hozzáférés az architektúradokumentációhoz, a CI/CD-hez és a kritikus szolgáltatásokhoz',
           'Egy záró vezetői összefoglaló a második hét végén',
         ],
@@ -468,7 +468,7 @@ export default function PlatformModernizationReview() {
             step: '1',
             title: 'Időpontfoglalás',
             detail:
-              'Egy fókuszált, 30 perces hívásban átbeszéljük az architektúrát, a csapatot és a célokat.',
+              'Egy 30 perces hívásban átbeszéljük az architektúrát, a csapatot és a célokat.',
           },
           {
             step: '2',
@@ -513,10 +513,10 @@ export default function PlatformModernizationReview() {
         processEyebrow: 'Folyamat',
         qualificationEyebrow: 'Alkalmasság',
         qualificationLead:
-          'Így marad az együttműködés célzott és hasznos azoknak a csapatoknak, amelyeknek valóban szükségük van rá.',
+          'A review akkor hasznos, ha a csapatnak valóban szüksége van rá.',
         qualificationNote:
           'Ha nem megfelelő választás, ezt már az első hívásban megmondjuk.',
-        qualificationBadge: 'Inkább egyértelmű nem, mint erőltetett projekt.',
+        qualificationBadge: 'Nem minden csapatnak ajánljuk.',
         scopeEyebrow: 'Terjedelem',
         scopeLead:
           'Előre rögzített feladat, egyértelmű határokkal, hogy pontosan tudják, mit vásárolnak.',
@@ -526,7 +526,7 @@ export default function PlatformModernizationReview() {
         triggersLead:
           'Ha ezek közül kettő vagy több ismerős, a review már a roadmap elkészülte előtt megtérül.',
         whatsIncludedEyebrow: 'Mit tartalmaz',
-        whatsIncludedTitle: 'Négy szakasz, sallang nélkül',
+        whatsIncludedTitle: 'A review négy szakasza',
         whatsIncludedLead:
           'Minden review ugyanazt a folyamatot követi, így pontosan tudják, mire számíthatnak, és mit kapnak a végén.',
         phaseLabel: 'SZAKASZ',

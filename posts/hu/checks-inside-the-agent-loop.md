@@ -152,6 +152,6 @@ A sikertelen futások nem mind hibás kód miatt álltak le. Nagyjából 17%-uk 
 
 Ha egy csapat agenteket futtat, rajzolja fel a saját loopját, és jelölje be rajta a 4 pontot: a loop előtt, a kör elején, a tool hívása előtt és a loop után. Mindegyikhez írja oda, hogy mit ellenőriz ott, és mit rögzít az ellenőrzés, amikor megállít egy futást.
 
-Ahol egy pont üres, ott azon a ponton semmi nem ellenőrzi, amit a modell kér. Ez sok feladatnál teljesen rendben van. Annál a feladatnál viszont, amelyik sokba kerülhet, titkokhoz fér hozzá, vagy a saját ellenőrzéseit is módosíthatná, előbb az ellenőrzést kell megírni. Hogy mit bízhatunk egy agentre, az szerintünk inkább ezen a rajzon múlik, mint a modellen.
+Ahol egy pont üres, ott semmi nem ellenőrzi, amit a modell kér. Ez sok feladatnál teljesen rendben van. Annál a feladatnál viszont, amelyik sokba kerülhet, titkokhoz fér hozzá, vagy a saját ellenőrzéseit is módosíthatná, előbb az ellenőrzést kell megírni. Hogy mit bízhatunk egy agentre, az szerintünk inkább ezen a rajzon múlik, mint a modellen.
 
 Ha nem világos, hogy egy meglévő rendszer checkjeire mennyire lehet építeni, a [kéthetes architektúrareview-ban](/hu/platform-modernization-review) a delivery pipeline-t is átnézzük.

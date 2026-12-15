@@ -302,7 +302,7 @@ export default function Home() {
         bestFitTitleAccent: 'dolgozó csapatoknak.',
         bestFitItems: [
           'Termékcégeknek, amelyek kinőtték a korai architektúrájukat',
-          'Nagyvállalatoknak, amelyek monolitikus vagy széttöredezett rendszereiket modernizálják',
+          'Nagyvállalatoknak, amelyek a monolitikus vagy széttöredezett rendszereiket modernizálják',
           'Fejlesztőcsapatoknak, amelyek gyorsabb delivery-t, nagyobb megbízhatóságot és jobb developer experience-t szeretnének',
           'Szervezeteknek, amelyeknek senior architektúra és kivitelezés egyaránt kell',
         ],
@@ -355,7 +355,7 @@ export default function Home() {
           {
             title: 'Monolitból moduláris architektúra',
             description:
-              'A monolit kinőtte a csapatot: a release-ek lassúak, kockázatosak és egymáshoz kötöttek. Teljes újraírás nélkül mutatunk gyakorlati utat a moduláris, service-orientált működés felé.',
+              'A monolit túlnőtt a csapaton, a release-ek lassúak, kockázatosak és egymáshoz kötöttek. Gyakorlati utat mutatunk a moduláris, service-orientált működés felé, teljes újraírás nélkül.',
             tags: ['Decomposition', 'Bounded Context', 'Strangler Fig'],
           },
           {
@@ -405,7 +405,7 @@ export default function Home() {
           {
             title: 'Fizetnek az AI-ért, de nem látszik, mit hoz',
             description:
-              'Felhasználónként vagy tokenenként fizetnek, a számla könnyen olvasható. Az viszont nem, hogy mit kaptak érte: egyik folyamatnál sincs rögzítve a kiindulási állapot, és senki sem követi, mennyibe kerül egy elvégzett feladat, vagy hány munkaórát takarít meg.',
+              'Felhasználónként vagy tokenenként fizetnek, a számla könnyen olvasható. Az viszont nem látszik belőle, hogy mit kaptak érte, mert egyik folyamatnál sincs rögzítve a kiindulási állapot, és senki sem követi, mennyibe kerül egy elvégzett feladat, vagy hány munkaórát takarít meg.',
             tags: ['Feladatonkénti költség', 'Telemetria', 'Megtérülésmérés'],
           },
         ],
@@ -413,7 +413,7 @@ export default function Home() {
           {
             step: '01',
             title: 'Architektúrareview',
-            what: 'Célzott felmérés a jelenlegi architektúráról, az integrációkról, a delivery pipeline-ról és az üzemeltetés állapotáról.',
+            what: 'A jelenlegi architektúra, az integrációk, a delivery pipeline és az üzemeltetés célzott felmérése.',
             when: 'Úgy érzik, hogy az architekturális adósság lassítja Önöket, de független, senior nézőpont kell a prioritások és a kockázatok tisztázásához.',
             outcome:
               'Írásos megállapítások és rangsorolt, végrehajtható roadmap konkrét lépésekkel.',
@@ -445,7 +445,7 @@ export default function Home() {
         ],
         differentiators: [
           {
-            title: 'Valóban gyakorlati senior kivitelezés',
+            title: 'A kivitelezést is senior mérnökök végzik',
             description:
               'Nincs cserélődő csapat, nincsenek junior mérnökök. Aki felméri a rendszert, az dolgozik a megvalósításon is.',
           },
@@ -462,7 +462,7 @@ export default function Home() {
           {
             title: 'Spec-first fegyelem',
             description:
-              'Előbb a contract, aztán a kód. Az OpenAPI, az AsyncAPI és a JSON Schema megbízható határokat ad.',
+              'A contractot a kód előtt írjuk meg. Az OpenAPI, az AsyncAPI és a JSON Schema megbízható határokat ad.',
           },
           {
             title: 'Observability és üzembiztosság',
@@ -480,7 +480,7 @@ export default function Home() {
             title: 'Fizz',
             category: 'Egyedi szoftverfejlesztés',
             description:
-              'Modernizáltuk az OTP-ökoszisztéma egyik platformjának keresését: a lassú külső szolgáltatót adaptermintával Azure AI Search-re cseréltük, ami évi több százezer dolláros megtakarítást és jóval gyorsabb keresési szinkronizációt hozott. A CI-futásidejét kb. egy óráról kb. hat percre csökkentettük. Bevezettük a spec-first API-fejlesztést, az automatizált quality gate-eket és a production-grade observability-t, majd a distributed monolitot valóban független, lazán csatolt microservice-ekre bontottuk, tiszta service boundary-kkel.',
+              'Modernizáltuk az OTP-ökoszisztéma egyik platformjának keresését. A lassú külső szolgáltatót adaptermintával Azure AI Search-re cseréltük, ami évi több százezer dolláros megtakarítást és jóval gyorsabb keresési szinkronizációt hozott. A CI futásidejét kb. 1 óráról kb. 6 percre csökkentettük. Bevezettük a spec-first API-fejlesztést, az automatizált quality gate-eket és a production-grade observability-t, majd a distributed monolitot valóban független, lazán csatolt microservice-ekre bontottuk, tiszta service boundary-kkel.',
             tags: [
               'API Design-First',
               'Quality Gates',
@@ -557,7 +557,7 @@ export default function Home() {
               'Belső platformok, CI/CD és fejlesztői eszközök, amelyek gyorsítják a delivery-t',
           },
         ],
-        engageTitlePrefix: 'Négy módon',
+        engageTitlePrefix: 'Így',
         engageTitleAccent: 'dolgozhatunk együtt.',
         engageLead:
           'Minden együttműködés az architektúra és a korlátok megértésével kezdődik. A részvételünk mértékét a valós igényhez igazítjuk.',
@@ -571,7 +571,7 @@ export default function Home() {
         midCtaTitlePrefix: 'Készen állnak',
         midCtaTitleAccent: 'a modernizációra?',
         midCtaLead:
-          'Kezdjük célzott architektúrareview-val. Megkeressük a legnagyobb hatású szűk keresztmetszeteket, és konkrét roadmapet adunk.',
+          'Kezdjük célzott architektúrareview-val. Megkeressük a legsúlyosabb szűk keresztmetszeteket, és konkrét roadmapet adunk.',
         midCtaPrimary: 'Architektúrareview kérése',
         caseStudiesTitlePrefix: 'Valós problémák,',
         caseStudiesTitleAccent: 'működő megoldások.',
@@ -581,24 +581,24 @@ export default function Home() {
         aboutTitlePrefix: 'Senior tanácsadás,',
         aboutTitleAccent: 'gyakorlati megvalósítás.',
         aboutLead1:
-          'A MONAD alapítói vezetésű szoftvertanácsadó cég, több mint 20 év gyakorlati mérnöki tapasztalattal összetett, kritikus rendszerekben: banki infrastruktúrában, biztosítási platformokon, állami cloudrendszerekben és gyorsan növekvő termékcégeknél.',
+          'A MONAD az alapítója által vezetett szoftvertanácsadó cég, több mint 20 év gyakorlati mérnöki tapasztalattal összetett, kritikus rendszerekben: banki infrastruktúrában, biztosítási platformokon, állami cloudrendszerekben és gyorsan növekvő termékcégeknél.',
         aboutLead2:
-          'Beépülő senior mérnökként és architektként dolgozunk, nem külső tanácsadóként, aki egy prezentációval távozik. Aki felméri a rendszert, ugyanő írja a kódot, építi az infrastruktúrát, és állítja be az observability-t. Minden együttműködés működő szoftverrel és átadott tudással zárul.',
+          'Beépülő senior mérnökként és architektként dolgozunk, nem külső tanácsadóként, aki egy prezentációval távozik. Aki felméri a rendszert, az írja a kódot, építi az infrastruktúrát, és állítja be az observability-t is. Minden együttműködés működő szoftverrel és átadott tudással zárul.',
         aboutValues: [
           {
             title: 'Spec-first fejlesztés',
             description:
-              'Előbb a contract, aztán a kód. Az OpenAPI, az AsyncAPI és a JSON Schema határozza meg a rendszerhatárokat.',
+              'A contractot a kód előtt írjuk meg. Az OpenAPI, az AsyncAPI és a JSON Schema határozza meg a rendszerhatárokat.',
           },
           {
             title: 'Production-grade standardok',
             description:
-              'Az observability, a quality gate-ek és az automatizált tesztek alapkövetelmények, nem opcionális extrák.',
+              'Az observability, a quality gate-ek és az automatizált tesztek nálunk alapkövetelmények.',
           },
           {
             title: 'Pragmatizmus dogmák helyett',
             description:
-              'Ahol a bevált technológia működik, ott azt választjuk, ahol a modern eszköz számít, ott azt. Divatból nem tervezünk architektúrát.',
+              'Ahol a bevált technológia megfelel, azt választjuk, modern eszközt pedig ott használunk, ahol valóban számít. Divatból nem tervezünk architektúrát.',
           },
           {
             title: 'Átlátható együttműködés',
@@ -635,7 +635,7 @@ export default function Home() {
         contactTitlePrefix: 'Beszéljünk',
         contactTitleAccent: 'a szoftveres kihívásaikról.',
         contactLead:
-          'Akár architektúrareview-ra, modernizációs roadmapre, gyakorlati fejlesztési támogatásra vagy helyszíni automatizálásra van szükségük, együtt megtaláljuk a megfelelő formát.',
+          'Akár architektúrareview-ra, akár modernizációs roadmapre, akár gyakorlati fejlesztési támogatásra, akár helyszíni automatizálásra van szükségük, együtt megtaláljuk a megfelelő formát.',
         phoneLabel: 'Telefon',
         locationLabel: 'Iroda',
         locationValue: 'Gödöllő, Dózsa György út 28/A',

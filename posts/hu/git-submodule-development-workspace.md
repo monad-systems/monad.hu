@@ -14,7 +14,7 @@ tags:
     - Egyedi szoftverfejlesztés
 ---
 
-## Két felépítés, kétféle költség
+## Mibe kerül a monorepo, és mibe a külön repók
 
 A monorepo egyfajta munkát nagyon megkönnyít. A fejlesztő egy checkoutban, egy commitban módosíthat egy közös library-t és az azt használó alkalmazást. A package manager magától összelinkeli a helyi package-eket, és egy ötlet kipróbálásához senkinek nem kell semmit publikálnia.
 
@@ -55,7 +55,7 @@ A gyakorlatban ez a következőket jelenti:
 - a release verziózott artifactot publikál egy registrybe
 - a deploy a registryből húzza a függőségeket, a lockfile-ban rögzített verziókban
 
-A második pont egyes package managereknél könnyen elsikkad. A pnpm `workspace:` protokollja például kizárólag helyi workspace package-re hajlandó feloldani, így az ezt használó repó önálló klónból nem telepíthető. A tagrepók manifestjeiben ezért szokásos tartományok álljanak. A linkelést a workspace kapcsolja be: pnpm-ben ez a `linkWorkspacePackages` beállítás, amely csak akkor linkel egy helyi package-et, ha a verziója megfelel a megadott tartománynak.
+A második pont egyes package managereknél könnyen elsikkad. A pnpm `workspace:` protokollja például a függőséget kizárólag helyi workspace package-re hajlandó feloldani, így az ezt használó repó önálló klónból nem telepíthető. A tagrepók manifestjeiben ezért szokásos tartományok álljanak. A linkelést a workspace kapcsolja be: pnpm-ben ez a `linkWorkspacePackages` beállítás, amely csak akkor linkel egy helyi package-et, ha a verziója megfelel a megadott tartománynak.
 
 A Go eleve így működik. A szülőkönyvtárban talált `go.work` fájl az alatta lévő modulokat egy workspace-szé fogja össze, a Go dokumentációja pedig azt tanácsolja, hogy a `go.work` ne kerüljön be a modulok repójába, mert a CI-nak úgy kell tesztelnie a modult, ahogy a consumerei használják. Ha a `go.work` a workspace-repóban, a submodule-ok fölött van, pontosan ezt a tanácsot követjük. Rustban ugyanezt a szerepet a workspace Cargo-konfigurációjában elhelyezett `[patch]` szekció tölti be.
 
@@ -93,7 +93,7 @@ Egy új fejlesztőnek egyetlen parancs kell:
 git clone --recurse-submodules git@example.com:acme/workspace.git
 ```
 
-A submodule-ok szelektíven is inicializálhatók. Aki két service-en dolgozik, lefuttatja a `git submodule update --init apps/api packages/shared-lib` parancsot, a többit pedig békén hagyja. Az a külsős, akinek nincs hozzáférése egy repóhoz, egyszerűen nem tudja inicializálni; a workspace senkinek nem bővíti a jogosultságait.
+A submodule-ok szelektíven is inicializálhatók. Aki két service-en dolgozik, lefuttatja a `git submodule update --init apps/api packages/shared-lib` parancsot, a többit pedig békén hagyja. Az a külsős, akinek nincs hozzáférése egy repóhoz, egyszerűen nem tudja inicializálni, a workspace tehát senkinek nem bővíti a jogosultságait.
 
 ## A submodule pointerek csak könyvjelzők
 
@@ -134,9 +134,9 @@ Ezzel le kell mondanunk az atomi commitról, hiszen a library és a consumer vá
 
 A minta kiszámítható helyeken romlik el, és mindegyikre van ellenőrzés.
 
-A leggyakoribb hiba az alkalmazás, amely a workspace-ben zöld, a CI-ban piros. Olyan library-funkciót használ, amely a linkelt checkoutban megvan, de még nem jelent meg release-ben. A helyi zöld eredmény semmit nem bizonyít, amíg a library-t nem publikálták. Ha minden repó önálló CI-a kötelező check merge előtt, ebből éles incidens helyett piros pull request lesz. Egy kis workspace-script, amely kilistázza azokat a linkelt package-eket, amelyeknek a helyi forrása előrébb jár a legutóbb publikált verziónál, segít ezt hamarabb észrevenni.
+A leggyakoribb hiba, hogy az alkalmazás a workspace-ben zöld, a CI-ban viszont piros, mert olyan library-funkciót használ, amely a linkelt checkoutban megvan, de még nem jelent meg release-ben. A helyi zöld eredmény semmit nem bizonyít, amíg a library-t nem publikálták. Ha minden repó önálló CI-a kötelező check merge előtt, ebből éles incidens helyett piros pull request lesz. Egy kis workspace-script, amely kilistázza azokat a linkelt package-eket, amelyeknek a helyi forrása előrébb jár a legutóbb publikált verziónál, segít ezt hamarabb észrevenni.
 
-A lockfile-ok eltérnek egymástól. A workspace-ben futó telepítés workspace-szintű lockfile-t ír, a tagrepók CI-a viszont a tagrepó saját lockfile-ját használja; az npm például workspace-telepítéskor egyáltalán nem frissíti a tagok lockfile-jait. A tagrepó lockfile-ját a tagrepóban generáljuk újra, kikapcsolt workspace-szel, a CI pedig frozen módban telepítsen, hogy az elavult lockfile egyértelmű hibát okozzon. A tagrepó lockfile-jában soha ne legyen link testvérkönyvtárra.
+A lockfile-ok eltérnek egymástól. A workspace-ben futó telepítés workspace-szintű lockfile-t ír, a tagrepók CI-a viszont a tagrepó saját lockfile-ját használja. Az npm például workspace-telepítéskor egyáltalán nem frissíti a tagok lockfile-jait. A tagrepó lockfile-ját a tagrepóban generáljuk újra, kikapcsolt workspace-szel, a CI pedig frozen módban telepítsen, hogy az elavult lockfile egyértelmű hibát okozzon. A tagrepó lockfile-jában soha ne legyen link testvérkönyvtárra.
 
 A linkelt package-eknek build output kell. A consumer általában a library lefordított kimenetét importálja, ami egy friss checkoutban nincs meg. Vagy watch-módban fusson a library buildje, vagy a package egy csak fejlesztéshez használt export conditionnel tegye elérhetővé a forrását, amelyet a workspace eszközei feloldanak, a publikált buildek pedig figyelmen kívül hagynak.
 

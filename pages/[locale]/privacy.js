@@ -110,7 +110,7 @@ const content = {
           'Az űrlap elküldésekor megkapjuk a nevét, az e-mail-címét, a cége nevét, ha megadja, az üzenetét, valamint annak az oldalnak a nyelvét, ahonnan írt. Ezeket csak arra használjuk, hogy válaszoljunk, és ha kéri, egyeztessünk a lehetséges együttműködésről.',
           'Jogalap: az Ön kérésére, esetleges szerződés megkötése előtt tett lépések (GDPR 6. cikk (1) bekezdés b) pont), valamint jogos érdekünk, hogy válaszoljunk a megkeresésekre (f) pont).',
           'Az adatok útja: az űrlap a saját végpontunkra, a contact.monad.hu címre küldi az üzenetet. Ez a Scaleway párizsi adatközpontjában fut, és e-mailben továbbítja az üzenetet a Google Workspace által üzemeltetett postafiókunkba. A végpont az IP-címét csak rövid ideig, a memóriában használja, hogy korlátozza, egy címről hány üzenet érkezhet. Nem tárolja.',
-          'Spamvédelem: az űrlap az ALTCHA-t használja, amely rövid számítást végeztet a böngészőjével. Nem állít be sütit, és harmadik felet sem hív.',
+          'Spamvédelem: az űrlap az ALTCHA-t használja, amely rövid számítást végeztet a böngészőjével. Nem állít be sütit, és harmadik félhez sem kapcsolódik.',
           'Megőrzés: a levelezést az utolsó üzenet után egy évvel töröljük, kivéve, ha szerződés jön létre. Ilyenkor azt őrizzük meg, amit a szerződés és a számviteli jogszabályok előírnak.',
         ],
       },

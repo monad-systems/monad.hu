@@ -3,7 +3,7 @@ title: 'Architektúrareview a modernizáció előtt: mit nézzünk meg egy legac
 date: '2026-10-21'
 image: '/images/posts/architecture-review-before-modernization.jpg'
 lead: 'Sok modernizációs program célarchitektúrával indul, és félbehagyott migrációval végződik. A kéthetes architektúrareview során először azt derítjük ki, hol lassítja a legacy rendszer a delivery-t, melyik technikai adósság hordoz üzleti kockázatot, illetve mit kell elsőként megváltoztatni. A roadmapet csak ezután írjuk meg.'
-metaDescription: 'Hogyan zajlik egy legacy rendszer szoftverarchitektúra-review-ja: a négy kérdés, amelyre választ ad, a kéthetes módszer (interjúk, rendszerbejárás, CI/CD-áttekintés, célzott code review), és mit tartalmaz a rangsorolt, 90 napos modernizációs roadmap.'
+metaDescription: 'Hogyan zajlik egy legacy rendszer szoftverarchitektúra-review-ja: a 4 kérdés, amelyre választ ad, a kéthetes módszer (interjúk, rendszerbejárás, CI/CD-áttekintés, célzott code review), és mit tartalmaz a rangsorolt, 90 napos modernizációs roadmap.'
 tags:
     - Szoftverarchitektúra-review
     - Legacy modernizáció
@@ -38,7 +38,7 @@ Ha ezek közül több gond is fennáll egyszerre, akkor a delivery ütemét már
 
 Nem minden helyzetben van szükség review-ra. Ha a rendszer egyszerű, és az architektúrája nem akadályozza a fejlesztést, elég a backlog. Ha a csapatnak csak több fejlesztői kapacitásra van szüksége, akkor fejlesztőket érdemes keresnie. Ahol pedig a legalacsonyabb ár dönt, ott a review alulmarad az újraírást ígérő árajánlattal szemben.
 
-## Négy kérdés, amelyre a review válaszol
+## A négy kérdés, amelyre a review válaszol
 
 A review 4 kérdésre épül.
 

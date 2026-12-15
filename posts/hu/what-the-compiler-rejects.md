@@ -111,7 +111,7 @@ A típusokat meg is lehet kerülni, TypeScriptben ehhez egyetlen `any` is elég.
 
 Nálunk ezért az éles kódban az `any` hibának számít, amitől a CI elbukik. Ha valaki a domain-kódban mégis el akar némítani egy típushibát, le kell írnia, hogy miért. A CI akkor is hibát jelez, ha egy ilyen kivételre már nincs szükség, úgyhogy a régiek nem maradnak benne a kódban.
 
-Hasonló kiskapu a non-null assertion (`user!.name`) is. A felkiáltójellel a fejlesztő azt jelzi a fordítónak, hogy egy érték biztosan létezik, a fordító pedig ellenőrzés nélkül elhiszi. Ahol szükség van rá, ezt is szabállyal tiltjuk.
+Hasonló kiskapu a non-null assertion (`user!.name`) is. A felkiáltójellel a fejlesztő azt jelzi a fordítónak, hogy egy érték biztosan létezik, a fordító pedig ellenőrzés nélkül elhiszi. Ahol indokolt, ezt is szabállyal tiltjuk.
 
 Ha egy ilyen szabályt meglévő kódbázisban kapcsolunk be, elsőre sok régi esetet is jelezhet. Ilyenkor mi minden olyan fájlban bekapcsoljuk, amelyben nincs mit javítani, a többinél pedig rögzítjük az aktuális darabszámot. Ha ez bármelyikben nő, a CI elbukik. Így nem kell előtte minden régi esetet kijavítani, elég arra figyelni, hogy ne legyen több.
 
