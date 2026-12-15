@@ -61,7 +61,7 @@ Egy jól megtervezett package tömörítés. Ha egy közös config package ott v
 
 Ugyanez igaz a contractokra. Egy route-séma rövidebben írja le az interfészt, mint az implementáció, egyértelmű, és géppel ellenőrizhető. Minden promptnál jobb prompt, mert egyben teszt is.
 
-Nagyobb szervezeteknél itt kezd érdekes lenni a költségoldal. A *Platform engineering 2.0: An evolution for the AI era* riport (Weave Intelligence, Broadcom megbízásából, 2026) számokkal is alátámasztja ezt: a fejlesztők két-tízszer több kódot generálnak, a token spend pedig új és jórészt láthatatlan költségkategóriaként érkezik, amire a legtöbb szervezetnek nincs eszköze. Ekkora méretben a tömörítés már nem ízlés kérdése, hanem megjelenik a számlán.
+Nagyobb szervezeteknél itt kezd érdekes lenni a költségoldal. A *Platform engineering 2.0: An evolution for the AI era* riport (Weave Intelligence, Broadcom megbízásából, 2026) számokkal is alátámasztja ezt: a fejlesztők 2-10x több kódot generálnak, a token spend pedig új és jórészt láthatatlan költségkategóriaként érkezik, amire a legtöbb szervezetnek nincs eszköze. Ekkora méretben a tömörítés már nem ízlés kérdése, hanem megjelenik a számlán.
 
 ## Mit érdemes kiemelni, és mit nem
 
