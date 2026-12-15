@@ -16,9 +16,9 @@ tags:
 
 Agentekkel ma olyan átírásokba is bele lehet vágni, amelyekre korábban senki nem kapott volna időt. A GitHub például Rustra írta át a Copilot runtime-ját, vagyis olyan nyelvre, amelynek a fordítója közismerten szigorú. A TypeScript-fejlesztők körében eközben az Effect nevű library terjed, amelynél már a függvény típusából látszanak a várható hibák és a futáshoz szükséges dependency-k. A [havi npm-letöltéseinek száma](https://www.npmjs.com/package/effect) 2025 novembere és 2026 novembere között 25 millióról 290 millióra nőtt. Ebben persze azok a letöltések is benne vannak, amelyeknél egy másik csomag húzta be dependency-ként. Ugyanebben az időszakban a TypeScripté is 4x-esére nőtt.
 
-Sem a Rustot, sem az Effectet nem azért szokták választani, mert gyorsan lehet bennük kódot írni. Ha a kód nagy részét már nem mi gépeljük, felmerül, hogy kell-e még egyáltalán az emberre optimalizálni.
+Sem a Rustot, sem az Effectet nem azért szokták választani, mert gyorsan lehet bennük kódot írni. Ha a kód nagy részét már nem mi írjuk, felmerül, hogy kell-e még egyáltalán az emberre optimalizálni.
 
-Szerintünk igen, csak már másra kell fókuszálni, mint eddig. Az tényleg kevesebbet számít, hogy valamit mennyire kényelmes leírni. A kódot elolvasni viszont továbbra is nekünk kell, ahogy a hibáiért is mi felelünk.
+Szerintünk igen, csak már másra kell fókuszálni, mint eddig. Az tényleg kevesebbet számít, hogy valamit mennyire kényelmes leírni. A kódot olvasni viszont továbbra is nekünk kell, ahogy a hibáiért is mi felelünk.
 
 ## Egyre több az átnéznivaló
 
@@ -149,7 +149,7 @@ Az olvashatóságról és a rövidségről tehát akkor sem mondanánk le, ha a 
 
 ## Nyelvváltás nélkül is el lehet kezdeni
 
-Ha ma kezdenénk neki egy meglévő TypeScript-kódbázisnak, először ezt a három dolgot csinálnánk meg:
+Ha ma állnánk neki egy meglévő TypeScript-kódbázisnak, ezzel a 3 lépéssel kezdenénk:
 
 1. Bekapcsolnánk az `any`-t és a non-null assertiont tiltó szabályokat, a meglévő eseteket pedig fájlonként rögzítenénk, hogy a számuk ne nőhessen.
 2. Property-based tesztet írnánk egy olyan számításra, ahol a tévedés pénzbe kerül.
