@@ -16,7 +16,7 @@ tags:
 
 Az AI körüli viták egy része arról szól, hogy a modellek egyszer átveszik az irányítást. Csakhogy ezekben a vitákban ritkán válik külön a modell és a program, amely futtatja.
 
-A modell egy kérésre ad egy választ. Tokeneket kap, és tokeneket ad vissza, közben pedig a modellen kívül semmi nem történik: nem olvas fájlt, nem futtat parancsot, és az előző kérésből is csak azt látja, amit újra megkap. Ha a válaszában mondjuk az áll, hogy le kell futtatni a teszteket, attól még egyetlen teszt sem fut le.
+A modell egy kérésre ad egy választ. Tokeneket kap, és tokeneket ad vissza, közben pedig a modellen kívül semmi nem történik. A modell nem olvas fájlt, nem futtat parancsot, és az előző kérésből is csak azt látja, amit újra megkap. Ha a válaszában mondjuk az áll, hogy le kell futtatni a teszteket, attól még egyetlen teszt sem fut le.
 
 Ahhoz, hogy a válaszból művelet legyen, kell egy program, amely elolvassa a választ, és végrehajtja, ami benne áll. Ez a harness. A harness határozza meg, hogy a modell milyen toolokat kap, melyik hívását futtatja le, és hogy a modell mit lát az eredményből.
 
@@ -95,7 +95,7 @@ Minden futásnak költségkerete van. Három korlát közül a legszigorúbb ér
 
 Az újrapróbálkozásoknak is van felső határa. A hét elején egy futásban a modell egy tesztfájl tartalmát írta, és a válasza elérte a kimeneti hosszkorlátot. A harness kétszer kért javítást, aztán leállította a futást. Az egész mindössze néhány percig tartott. Korlát nélkül ugyanez addig ismétlődött volna, amíg el nem fogy a keret.
 
-A költség a loopban gyorsabban nő, mint elsőre gondolnánk, mert a harness minden körben újra elküldi az egész beszélgetést. Ezen a prompt cache segít, ha valóban működik. Nálunk eleinte nem is működött. A többkörös kutatási lépésen mértük meg. A hívások több szolgáltató között oszlottak meg, emiatt a lépés egy futása körülbelül 0,25 dollárba került, a vártnak majdnem a 4x-esébe. Miután a hívásokat egy szolgáltatóhoz kötöttük, a második körtől a prompt tokenjeinek 95–99%-a cache-ből jött. Az első kör körülbelül 0,07 dollárba került, a további körök egyenként 1 cent alatt maradtak.
+A költség a loopban gyorsabban nő, mint elsőre gondolnánk, mert a harness minden körben újra elküldi az egész beszélgetést. Ezen a prompt cache segít, ha valóban működik. Nálunk eleinte nem is működött. A többkörös kutatási lépésen mértük meg. A hívások több szolgáltató között oszlottak meg, emiatt a lépés egy futása körülbelül 0,25 dollárba került, majdnem 4x annyiba, mint amire számítottunk. Miután a hívásokat egy szolgáltatóhoz kötöttük, a második körtől a prompt tokenjeinek 95–99%-a cache-ből jött. Az első kör körülbelül 0,07 dollárba került, a további körök egyenként 1 cent alatt maradtak.
 
 ## A tool hívása előtt: mihez fér hozzá az agent
 

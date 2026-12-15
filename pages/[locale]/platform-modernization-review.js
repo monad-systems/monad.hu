@@ -377,7 +377,7 @@ export default function PlatformModernizationReview() {
               'Ha egy szolgáltatás leáll, magával ránt még hármat. Nincs circuit breaker, és nincsenek tiszta contractok.',
           },
           {
-            title: 'Az observability utólagos',
+            title: 'Az observability csak utólag került be',
             detail:
               'Éles hibánál az első óra azzal telik, hogy kiderüljön, melyik szolgáltatás a hibás.',
           },

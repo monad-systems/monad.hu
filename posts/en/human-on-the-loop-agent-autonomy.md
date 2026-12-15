@@ -134,6 +134,6 @@ The fixes all reduce the number of decisions and raise the quality of each one. 
 
 Nothing here needs a programme. List the work your team does repeatedly, apply the three tests, and pick the single task that passes them most clearly. Move it out of the loop, with the logging and the spend limit in place first, and read its output every day for a month. If the month is boring, move the second task.
 
-The teams that get into trouble do it the other way round. They remove the person first and discover afterwards which checks were missing.
+The teams that get into trouble remove the person first and discover only afterwards which checks were missing.
 
 If it is not clear how far the checks on an existing system can be trusted, the [two-week architecture review](/platform-modernization-review) includes a review of the delivery pipeline, and its 90-day roadmap says what to fix first.

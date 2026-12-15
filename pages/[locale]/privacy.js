@@ -145,7 +145,7 @@ const content = {
       {
         heading: 'Az Ön jogai',
         paragraphs: [
-          'Kérhet másolatot az adatairól, kérheti azok helyesbítését, törlését vagy kezelésük korlátozását. Kérheti, hogy az általa megadott adatokat hordozható formában adjuk ki, és tiltakozhat a jogos érdekünkön alapuló adatkezelés ellen. Kérjük, írjon a fenti címre; egy hónapon belül válaszolunk.',
+          'Kérhet másolatot az adatairól, kérheti azok helyesbítését, törlését vagy kezelésük korlátozását. Kérheti, hogy az Ön által megadott adatokat hordozható formában adjuk ki, és tiltakozhat a jogos érdekünkön alapuló adatkezelés ellen. Kérjük, írjon a fenti címre; egy hónapon belül válaszolunk.',
           'Ha úgy gondolja, hogy jogellenesen kezeljük az adatait, panaszt tehet a Nemzeti Adatvédelmi és Információszabadság Hatóságnál (NAIH; 1055 Budapest, Falk Miksa utca 9–11.; ugyfelszolgalat@naih.hu; www.naih.hu), vagy bírósághoz fordulhat.',
         ],
       },
