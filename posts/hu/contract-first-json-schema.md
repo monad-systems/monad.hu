@@ -105,9 +105,7 @@ A típusrendszer leírja, mit vár a saját kódunk, a validátor pedig ellenőr
 
 A spec-firstről többnyire backendes szemmel beszélünk, pedig ugyanazokat a sémákat a frontend és az admin tooling is használhatja.
 
-Ha az API-kat JSON Schema-alapú contractok írják le, és ezek a sémák a frontendnek is elérhetők, nemcsak kliensgenerálásra használhatók.
-
-Például a JSON Forms jelentősen gyorsíthatja az adminfelületek fejlesztését.
+Ha az API-kat JSON Schema-alapú contractok írják le, és ezek a sémák a frontendnek is elérhetők, nemcsak kliensgenerálásra használhatók, hanem felületek építésére is. A JSON Forms például jelentősen gyorsíthatja az adminfelületek fejlesztését.
 
 Egy teljes, ügyfeleknek szóló frontendhez a sémából generált felület általában túl kezdetleges. Belső eszközöknél, admin backoffice-nál, üzemeltetési felületeknél, konfigurációs képernyőknél és workflow-űrlapoknál viszont a schema-driven UI sok ismétlődő munkát kiválthat.
 
@@ -131,7 +129,7 @@ Akkor működik igazán jól, ha tisztán elkülönítjük, mi miért felel:
 
 A belső platformokon gyorsan rengeteg üzemeltetési űrlap gyűlik össze: termékattribútum-szerkesztők, árazási konfigurációk, integrációs beállítások, szabály- és policy-szerkesztők, merchant onboarding, supporteszközök és feature-konfigurációs panelek.
 
-Ezek a felületek fontosak, de ritkán ezeken múlik, hogy a termék kitűnik-e. Pontosnak, karbantarthatónak és könnyen módosíthatónak kell lenniük; a mezők többségéhez nem kell egyedi UX.
+Ezek a felületek fontosak, de ritkán ezeken múlik, hogy a termék kitűnik-e. Pontosnak, karbantarthatónak és könnyen módosíthatónak kell lenniük, a mezők többségéhez viszont nem kell egyedi UX.
 
 JSON Forms-szal vagy hasonló eszközökkel a szerkezetet és a validációt JSON Schemában definiáljuk, a megjelenítést UI schemával irányítjuk, az űrlap pedig teljesen kompatibilis marad a backend contracttal.
 
@@ -157,7 +155,7 @@ flowchart TD
 
 A spec-first különösen fontos, ha a rendszer nem tisztán szinkron.
 
-HTTP-nél legalább láthatók az interfészek: vannak útvonalak, metódusok, státuszkódok. Üzenetalapú rendszereknél a rendszer növekedésével egyre nehezebb átlátni a felületet. Ahogy szaporodnak a topicok, és a payloadok egyeztetés nélkül változnak, hasonló események jelennek meg eltérő jelentéssel, a consumerek pedig dokumentálatlan feltételezésekre támaszkodnak.
+HTTP-nél az útvonalakból, a metódusokból és a státuszkódokból legalább látszik az interfész. Üzenetalapú rendszereknél a rendszer növekedésével egyre nehezebb átlátni a felületet. Ahogy szaporodnak a topicok, és a payloadok egyeztetés nélkül változnak, hasonló események jelennek meg eltérő jelentéssel, a consumerek pedig dokumentálatlan feltételezésekre támaszkodnak.
 
 Az AsyncAPI és a következetesen újrahasznosított sémák láthatóvá teszik ezeket a függőségeket.
 
@@ -191,7 +189,7 @@ Amint a contract elég stabil:
 - az integrációs tesztelés korábban elindulhat
 - a consumerszolgáltatásokat a contract alapján lehet fejleszteni, mielőtt a provider elkészülne
 
-A közös contract annyira csökkenti a bizonytalanságot, hogy lehet párhuzamosan dolgozni. A backendnek, a frontendnek, a QA-nak és a consumerszolgáltatásoknak nem kell megvárniuk a provider deployolását.
+A közös contract annyira csökkenti a bizonytalanságot, hogy lehet párhuzamosan dolgozni. A frontendnek, a QA-nak és a consumerszolgáltatásoknak nem kell megvárniuk a provider deployolását.
 
 ## A CI gondoskodik róla, hogy a contract legyen a mérvadó
 

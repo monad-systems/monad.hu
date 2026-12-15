@@ -133,15 +133,15 @@ Egy feladathoz holdouthalmaz is tartozhat: olyan ellenőrzési forgatókönyvek,
 
 A lépések köré tegyünk guardraileket, amelyek nélkül a felügyelet nélküli futás nem lenne biztonságos:
 
-- **Emberi tervjóváhagyás:** implementáció nélküle nem indul. Ez az az egy kapu, amit érdemes kézben tartani.
+- **Emberi tervjóváhagyás:** implementáció nélküle nem indul. Ha csak egy kaput tartunk kézben, ez legyen az.
 - **Premise check:** ha a default branch továbblépett a research óta, implementálás előtt ellenőrizzük, hogy a probléma még létezik-e, hiszen a terv régebbi kódra készült.
 - **Stop the line:** amíg a célrepó default branchén bukó checkek vannak, nincs implementáció. A research és a tervezés engedélyezett marad, mert így értjük meg, mi romlott el.
-- **Költségplafon:** minden futás a futásonkénti limit, a feladat budgetje és a projekt plafonja közül a legszűkebbet kapja, plusz egy időkorlátot. Az a futás, amelynek elfogyott a budgetje, az első modellhívás előtt elbukik.
+- **Költségplafon:** minden futás a futásonkénti limit, a feladat budgetje és a projekt plafonja közül a legszűkebbet kapja, plusz egy időkorlátot. Ha a keret már elfogyott, az új futás az első modellhívás előtt elbukik.
 - **Watchdog:** álljon le az új munka, ha ugyanaz a feladat újra és újra elindul, vagy a költés haladás nélkül nő. A futásonkénti limitek nem látják a több futáson átívelő mintát.
 - **A visszafordíthatatlan változás draft marad:** ha egy változás nehezen vonható vissza, vagy kézi lépést igényel, a pull request draft marad, amíg egy ember fel nem engedi.
 - **Egyetlen egresspont:** minden modellhívás egy proxyn megy át. Egyik lépés sem beszél közvetlenül a szolgáltatóval.
 
-A feladat, a budgetje, az eredménye és a review verdiktje kerüljön egy helyre, oda, ahol az emberek amúgy is követik a munkájukat. Egy agent munkájának nyoma csak akkor ér valamit, ha valaki el is olvassa.
+A feladat, a budgetje, az eredménye és a review verdiktje kerüljön egy helyre, oda, ahol az emberek amúgy is követik a munkájukat, különben könnyen előfordulhat, hogy senki nem olvassa el.
 
 Ezt az eszközt is ugyanazokból az elemekből építsük, amelyeket kikényszerít. A miénk ugyanazokra a közös package-ekre és contractokra épül, mint azok a rendszerek, amelyeken az agentjei dolgoznak, így minden standardnak ő az első felhasználója. Egy kényelmetlen package-et azok veszik észre, akik nap mint nap használják, a javítása pedig a factory-nak és a többi rendszernek is hasznára válik.
 
@@ -184,7 +184,7 @@ Az agentek ráadásul a felhasználók egy új típusát jelentik. A riport szer
 
 A bounded autonomy-nak konkrét összetevői vannak. Azok a csapatok, amelyek a gyakorlatba ültetik, 7 területet különítenek el: identitás, kontextus, képesség, végrehajtás, kiértékelés, biztonság és observability. A fenti kapuk is ezekhez a területekhez tartoznak. A tervjóváhagyás és a stop the line az agent képességeit korlátozza, a költségplafon és a watchdog pedig a végrehajtást. A kiértékelést az elfogadási kritériumok, a review-lépés és a holdoutforgatókönyvek adják, a biztonságot a határfolyamat, az observability-t pedig a futási logok, az artifactok és az audit log. Egyik sem függ a modelltől, így modellváltás után is használhatók.
 
-Közben a költség is kiemelt mutatóvá válik. A Flexera [2026-os felmérése](https://www.flexera.com/about-us/press-center/flexera-finds-cloud-value-is-rising-while-ai-waste-grows) szerint a cloudköltés 29%-a pazarlás, és ez az arány az AI-workloadok miatt öt év óta először nőtt. Az agentic fejlesztésből származó token spend ráadásul olyan kategória, amelyre a legtöbb szervezetnek egyáltalán nincs eszköze. Egy futásonkénti költségplafon, amely menet közben leállítja a futást, kis fejlesztés, mégis megakadályozhatja, hogy egy kísérletből költségvetési incidens legyen.
+Közben a költség is kiemelt mutatóvá válik. A Flexera [2026-os felmérése](https://www.flexera.com/about-us/press-center/flexera-finds-cloud-value-is-rising-while-ai-waste-grows) szerint a cloudköltés 29%-a pazarlás, és ez az arány az AI-workloadok miatt 5 év óta először nőtt. Az agentic fejlesztésből származó token spend ráadásul olyan kategória, amelyre a legtöbb szervezetnek egyáltalán nincs eszköze. Egy futásonkénti költségplafon, amely menet közben leállítja a futást, kis fejlesztés, mégis megakadályozhatja, hogy egy kísérletből költségvetési incidens legyen.
 
 A modularitás véd a gyors változás ellen. A CNCF-ökoszisztéma a 2018-as nagyjából 50 projektről mára több mint 200-ra nőtt, a modellképességek és agentminták pedig ennél is gyorsabban cserélődnek. Most senki nem tudhatja, melyik eszköz marad meg hosszú távon. Azt viszont elérhetjük, hogy egy eszköz cseréje ne gyűrűzzön végig a rendszeren. Ehhez ugyanaz a moduláris, API-first, verziózott, contractalapú fegyelem kell, amelytől a package-eket egyáltalán érdemes kiemelni.
 
@@ -206,7 +206,7 @@ A szabályokat továbbra is a CI kényszeríti ki. Amit csak dokumentáltunk, de
 
 Az observability is gyorsabban megtérül, mert ha több kód megy ki rövidebb idő alatt, több előre nem látott probléma jut el a productionig. A strukturált loggingból, a tracingből és a metrikákból derül ki, mit szállított valójában a felgyorsult pipeline.
 
-A döntési dokumentumok azt rögzítik, amit a forrásból nem lehet újragenerálni, vagyis azt, hogy miért döntöttünk úgy, ahogy. Egy trade-offot magyarázó ADR soronként többet ér szinte bárminél, amit írunk, mert ez a kontextus segít abban, hogy a következő változás valóban helyes legyen, és ne csak annak tűnjön.
+A döntési dokumentumok azt rögzítik, amit a forrásból nem lehet újragenerálni, vagyis azt, hogy miért döntöttünk úgy, ahogy. Egy trade-offot magyarázó ADR különösen hasznos, mert ez a kontextus segít abban, hogy a következő változás valóban helyes legyen, és ne csak annak tűnjön.
 
 Végül a trunkot is tisztán kell tartani. A stop the line régi gyártási elv, és ma is ugyanazért működik, amiért régen. Ha törött alapra építünk, a kár megsokszorozódik, automatizálva pedig még gyorsabban.
 
@@ -218,7 +218,7 @@ Tapasztalatunk szerint kevesebb idő megy el implementációk gépelésére, és
 
 A dokumentációból futtatható kontextus lesz. Ide tartozik a konvenciós fájl a repó gyökerében, a path-scoped instrukciós fájlok és a feladatra triggerelt eljárások. Mivel ezeket a futások nap mint nap beolvassák, a hibáik hamar kiderülnek, és ha kijavítjuk őket, a dokumentáció naprakész marad. A hagyományos dokumentációból éppen ez a visszacsatolás hiányzott.
 
-Megjelenik a nem funkcionális követelmények egy új csoportja is: egresskontroll, spend cap, nem emberi identitás, akcióaudit és tervjóváhagyás. Öt éve ezek ritkán szerepeltek egy backlogban. Ma viszont előfeltételei annak, hogy agenteket futtassunk egy éles kódbázison, és a platformcsapathoz tartoznak.
+Megjelenik a nem funkcionális követelmények egy új csoportja is: egresskontroll, spend cap, nem emberi identitás, akcióaudit és tervjóváhagyás. 5 éve ezek ritkán szerepeltek egy backlogban. Ma viszont előfeltételei annak, hogy agenteket futtassunk egy éles kódbázison, és a platformcsapathoz tartoznak.
 
 ## Hol romlik el
 
@@ -236,7 +236,7 @@ A megoldás mindegyik esetben ugyanaz, mint az agentek előtt. Csak kevés épí
 
 ## Előbb építsünk pályát, aztán növeljük a sebességet
 
-Az AI-támogatott fejlesztést az alapján érdemes megítélni, hogy mire épül a generált kód, nem az alapján, hogy mennyit tud írni a modell. Erős package-ek, explicit contractok, kikényszerített invariánsok és megbízható kapuk mellett a változás illeszkedik a meglévő rendszerhez. A csak fejekben élő standardok hihetőnek tűnő eltéréseket termelnek, amelyeket gyakran csak productionben veszünk észre.
+Az AI-támogatott fejlesztést az alapján érdemes megítélni, hogy mire épül a generált kód, nem az alapján, hogy mennyit tud írni a modell. Erős package-ek, explicit contractok, kikényszerített invariánsok és megbízható kapuk mellett a változás illeszkedik a meglévő rendszerhez. Ha a standardok csak a fejekben vannak meg, hihetőnek tűnő eltérések keletkeznek, amelyeket gyakran csak productionben veszünk észre.
 
 Ha most kezdjük, a sorrend fontosabb az eszközöknél:
 

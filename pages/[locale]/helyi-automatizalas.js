@@ -149,7 +149,7 @@ const firstBuilds = [
   {
     title: 'Heti kimutatás',
     detail:
-      'Az a kimutatás, amelyet ma minden hétfőn Excel-táblákból állítanak össze manuálisan, automatikusan elkészül.',
+      'Az a kimutatás, amelyet jelenleg minden hétfőn Excel-táblákból állítanak össze manuálisan, automatikusan elkészül.',
   },
   {
     title: 'Több telephely adatai',
@@ -277,10 +277,10 @@ function SavingsCalculator() {
           <p style={{ margin: 0, lineHeight: 1.6 }}>
             A bevezetés ára nagyjából <strong>{formatHuf(price)} + áfa</strong>,
             ami körülbelül {PAYBACK_MONTHS} hónap alatt megtérül. A{' '}
-            {WARRANTY_MONTHS + 1}. hónaptól induló havi{' '}
-            {formatHuf(MAINTENANCE_FEE_HUF)} üzemeltetési díjjal együtt
-            körülbelül {paybackMonths} hónap. A pontos árat a felmérés
-            adataiból adjuk meg.
+            {WARRANTY_MONTHS + 1}. hónaptól induló, havi{' '}
+            {formatHuf(MAINTENANCE_FEE_HUF)}-os üzemeltetési díjjal együtt
+            körülbelül {paybackMonths} hónap a megtérülés. A pontos árat a
+            felmérés adataiból adjuk meg.
           </p>
         ) : (
           <p style={{ margin: 0, lineHeight: 1.6 }}>
@@ -357,8 +357,8 @@ export default function LocalAutomation() {
                 maxWidth: '60ch',
               }}
             >
-              Kimegyünk Önökhöz, megnézzük, mely feladatokat végzik ma
-              manuálisan, és felmérjük, mennyi munkaidőt visznek el. A felmérés
+              Kimegyünk Önökhöz, megnézzük, mely feladatokat végzik
+              jelenleg manuálisan, és felmérjük, mennyi munkaidőt visznek el. A felmérés
               ingyenes. Ha megéri, fix áras ajánlatot adunk, és az elfogadás után
               néhány napon belül már használható eszköz van a kezükben a
               folyamataik gördülékenyebb működéséhez.
@@ -596,7 +596,7 @@ export default function LocalAutomation() {
               Ha nem egy folyamatról, hanem a teljes működésről van szó
             </h2>
             <p className="section-lead">
-              A fenti menet egy-egy jól körülhatárolt folyamatra szól. Ha több
+              A fenti menet egy-egy jól körülhatárolt folyamatra vonatkozik. Ha több
               telephelyet, több rendszert vagy egy teljes folyamatláncot kell
               összekötni, a munka is más léptékű.
             </p>

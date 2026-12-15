@@ -75,7 +75,7 @@ Felügyelet nélkül szűk körű, ismétlődő munka futhat. Ilyenek a függős
 
 A termékfejlesztés nagy része jóváhagyásos marad: feature-ök, hibajavítások, refaktorálások, minden, ami az üzleti logikát érintő pull requesttel végződik. Automatikusan ellenőrizhető, hogy a tesztek átmennek-e, az viszont nem, hogy a tesztek azt írják-e le, amit az ügyfél kért.
 
-Ezt a különbséget egyszer megmértük a saját kódunkon. Egy kis feladathoz, egy szintaxisellenőrzőhöz szándékosan két hiányos implementációt írtunk. Az első csak exportálta a megfelelő függvényeket, de semmit nem ellenőrzött. Mégis mindkettő átment a repó tesztjein, a típusellenőrzésen és a linteren. Egy külön, a repón kívül írt, 25 black-box checkből álló készlet az elsőt 7, a másodikat 6 ponton buktatta el, a teljes implementációt pedig mind a 25-ön átengedte.
+Ezt a különbséget egyszer megmértük a saját kódunkon. Egy kis feladathoz, egy szintaxisellenőrzőhöz szándékosan két hiányos implementációt írtunk. Az első például csak exportálta a megfelelő függvényeket, de semmit nem ellenőrzött. Mégis mindkettő átment a repó tesztjein, a típusellenőrzésen és a linteren. Egy külön, a repón kívül írt, 25 black-box checkből álló készlet az elsőt 7, a másodikat 6 ponton buktatta el, a teljes implementációt pedig mind a 25-ön átengedte.
 
 Kézi munka kevés marad. Ide tartoznak az éles adatokon futó sémamigrációk, az árazási, adózási és bérszámfejtési szabályok változásai, a jogosultsági modellek, valamint minden, aminek szerződéses vagy jogi következménye van. Ezeket drága visszavonni, és egy hiba többnyire sok mindent érint, ezért senkit nem lep meg, hogy ezeket ember végzi.
 
@@ -95,7 +95,7 @@ Ahhoz, hogy a jóváhagyásos munka felügyelet nélkül fusson, ennél többet 
 - **Auditnapló:** minden műveletet egy futáshoz köt, és olyan helyen van, ahol a futás nem tudja módosítani.
 - **Vészleállító:** egyetlen pont, ahonnan minden felügyelet nélküli munka megállítható, és amelyet kipróbálunk, mielőtt szükség lenne rá.
 
-A saját adatainkból látszik, hogy miért az első kettő a legfontosabb. A factory-nk befejezett futásainak nagyjából a harmada hibával végződött, és a teljes költség körülbelül harmada ezekre ment el. Nagyjából minden hetedik futásnál egyáltalán nincs rögzített költség. A futásonkénti limitből egyik szám sem látszik, mindkettő csak akkor derül ki, ha valaki a futásokat összesítve nézi. Nekünk is akkor tűnt fel, hogy mennyi pénzt égettünk el feleslegesen, amikor a factory dashboardján megjelentek a futások minőségét mérő metrikák.
+A saját adatainkból látszik, hogy miért az első kettő a legfontosabb. A factory-nk befejezett futásainak nagyjából 1/3-a hibával végződött, és a teljes költség körülbelül 1/3-a ezekre ment el. Nagyjából minden hetedik futásnál egyáltalán nincs rögzített költség. A futásonkénti limitből ezek a számok nem látszanak, csak akkor derülnek ki, ha valaki a futásokat összesítve nézi. Nekünk is akkor tűnt fel, hogy mennyi pénzt égettünk el feleslegesen, amikor a factory dashboardján megjelentek a futások minőségét mérő metrikák.
 
 A kézi munkán megtakarított időt a fenti feltételek megteremtésére kell fordítanunk. Ez a ráfordítás a hetente vagy naponta ismétlődő munkánál térül meg. Ha egy feladat évente kétszer kerül elő, a felügyelet kiépítése többe kerül, mint maga a feladat.
 
@@ -111,7 +111,7 @@ A felügyelet nélkül futó rendszer állapota ráadásul észrevétlenül roml
 
 Ezt egy saját kísérletben is láttuk. Egy zöldmezős termék fejlesztését több héten át agentekre bíztuk, és a review-nál kiderült, hogy könnyebb kidobni és nulláról újrakezdeni, mint kijavítani a meglévő spagettikódot. Az is látszott, hogy a szigorúbb szabályok, a pontosabb instrukciók és a kisebb mozgástér sokat segítenek a kívánt eredmény elérésében.
 
-A factory-nk számaiból is látszik, hogy mennyi múlik még az emberen. A jóváhagyott tervek alapján megnyitott pull requestek közel fele merge nélkül zárult le. Az automatikus reviewer első körben nagyjából tízből kilenc implementációt visszaküldött. Azoknak a mergelt változásoknak a többségén, amelyeknek ismerjük a történetét, emberi commit is van.
+A factory-nk számaiból is látszik, hogy mennyi múlik még az emberen. A jóváhagyott tervek alapján megnyitott pull requestek közel fele merge nélkül zárult le. Az automatikus reviewer első körben az implementációk nagyjából 90%-át visszaküldte. Azoknak a mergelt változásoknak a többségén, amelyeknek ismerjük a történetét, emberi commit is van.
 
 Azt még nem tudjuk, mennyire utópia a teljesen felügyelet nélküli factory. Annyi biztos, hogy a felügyelet elhagyását több hónapnyi stabil működés és rengeteg finomhangolás előzi meg, és az adott területen a mély domaintudás is elengedhetetlen hozzá. Jó observability és metrikák is kellenek, hogy a rendszer javítani tudja a saját hibáit, és tanuljon belőlük, amíg kellően megbízható nem lesz.
 
@@ -121,7 +121,7 @@ Ezért a termékfejlesztésben a jóváhagyásos működést tekintjük alapnak,
 
 A jóváhagyásos működésnek van egy ismert hibája, és ezt jóval azelőtt leírták, hogy a szoftvercsapatok találkoztak volna vele.
 
-Lisanne Bainbridge 1983-ban jelentette meg az *Automatica* folyóiratban az „Ironies of Automation” című cikkét. Azt állította, hogy ha egy munka nagy részét automatizáljuk, az operátornál azok a részek maradnak, amelyeket nem lehetett automatizálni, vagyis a legnehezebbek. Közben elveszíti azt a napi gyakorlatot, amelynek köszönhetően el tudta végezni őket. Mica Endsley és Esin Kiris 1995-ben a *Human Factors* folyóiratban meg is mérte a hatást: akik csak figyeltek egy automatizált rendszert, a rendszer hibája után lassabban döntöttek, mint akik maguk végezték a munkát.
+Lisanne Bainbridge 1983-ban jelentette meg az *Automatica* folyóiratban az „Ironies of Automation” című cikkét. Azt állította, hogy ha egy munka nagy részét automatizáljuk, az operátornál azok a részek maradnak, amelyeket nem lehetett automatizálni, vagyis a legnehezebbek. Közben elveszíti azt a napi gyakorlatot, amelynek köszönhetően el tudta végezni őket. Mica Endsley és Esin Kiris 1995-ben a *Human Factors* folyóiratban meg is mérte a hatást. Akik csak figyeltek egy automatizált rendszert, azok a rendszer hibája után lassabban döntöttek, mint akik maguk végezték a munkát.
 
 Az a mérnök, aki egész nap agentek által írt terveket hagy jóvá, ugyanebben a helyzetben van. Könnyen mérhető jelei vannak annak, hogy a kapuból formalitás lett:
 
