@@ -111,7 +111,7 @@ Types can also be bypassed, and in TypeScript one `any` is enough for that. Acco
 
 In our production code, therefore, `any` is an error and fails CI. Anyone who wants to silence the compiler in domain code has to write down why. Exceptions that are no longer needed also raise an error, so they do not stay there for ever.
 
-The non-null assertion (`user!.name`) is a similar escape hatch. It tells the compiler that a value certainly exists, and the compiler takes our word for it without checking. Where it is needed, we ban this with a rule as well.
+The non-null assertion (`user!.name`) is a similar escape hatch. It tells the compiler that a value certainly exists, and the compiler takes our word for it without checking. Where a ban makes sense, we have a rule for this as well.
 
 Switching on a rule like this in an existing codebase can flag many old cases at once. When that happens, we turn it on in every file that has nothing to fix and record the current count in the rest. CI fails if any of those counts grows. Nothing has to be fixed up front, and it is enough that new code does not make it worse.
 
