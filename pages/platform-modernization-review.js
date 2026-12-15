@@ -603,8 +603,8 @@ export default function PlatformModernizationReview() {
             <div className="section-eyebrow">Common Triggers</div>
             <h2 className="section-title">Recognize any of these?</h2>
             <p className="section-lead">
-              If two or more of these feel familiar, a software engineering
-              review will pay for itself before the roadmap is even finished.
+              If two or more of these feel familiar, an architecture review
+              is worth doing.
             </p>
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -810,7 +810,8 @@ export default function PlatformModernizationReview() {
             <div className="section-eyebrow">Process</div>
             <h2 className="section-title">What happens next</h2>
             <p className="section-lead">
-              From first call to finished roadmap in two weeks or less.
+              From the start of the review to the finished roadmap in two
+              weeks.
             </p>
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
