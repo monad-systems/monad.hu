@@ -25,6 +25,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://monad.hu/platform-modernization-review" />
   </url>
   <url>
+    <loc>https://monad.hu/legacy-system-modernization</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://monad.hu/legacy-system-modernization" />
+    <xhtml:link rel="alternate" hreflang="hu" href="https://monad.hu/hu/legacy-system-modernization" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://monad.hu/legacy-system-modernization" />
+  </url>
+  <url>
+    <loc>https://monad.hu/hu/legacy-system-modernization</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://monad.hu/legacy-system-modernization" />
+    <xhtml:link rel="alternate" hreflang="hu" href="https://monad.hu/hu/legacy-system-modernization" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://monad.hu/legacy-system-modernization" />
+  </url>
+  <url>
     <loc>https://monad.hu/posts</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://monad.hu/posts" />
     <xhtml:link rel="alternate" hreflang="hu" href="https://monad.hu/hu/posts" />
@@ -50,9 +62,6 @@
   </url>
   <url>
     <loc>https://monad.hu/hu/helyi-automatizalas</loc>
-  </url>
-  <url>
-    <loc>https://monad.hu/hu/legacy-rendszer-modernizacio</loc>
   </url>
   <url>
     <loc>https://monad.hu/posts/what-the-compiler-rejects</loc>
