@@ -52,6 +52,9 @@
     <loc>https://monad.hu/hu/helyi-automatizalas</loc>
   </url>
   <url>
+    <loc>https://monad.hu/hu/legacy-rendszer-modernizacio</loc>
+  </url>
+  <url>
     <loc>https://monad.hu/posts/what-the-compiler-rejects</loc>
     <lastmod>2026-12-15</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://monad.hu/posts/what-the-compiler-rejects" />
