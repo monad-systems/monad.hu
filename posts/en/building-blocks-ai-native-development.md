@@ -133,7 +133,7 @@ A task can also carry a holdout set: verification scenarios that only the review
 
 Around the steps, add the guardrails that make unattended runs survivable:
 
-- **Human plan approval:** implementation cannot start without it. This is the one gate worth keeping manual.
+- **Human plan approval:** implementation cannot start without it. If you keep only one gate manual, make it this one.
 - **A premise check:** if the default branch has moved since the research ran, confirm that the problem still exists before implementing a plan written against older code.
 - **Stop the line:** no implementation while the target's default branch is failing. Research and planning stay allowed, because that is how the breakage gets understood.
 - **Spend ceilings:** each run gets the tightest of a per-run limit, the task's budget, and the project's cap, plus a wall-clock limit. A run with no budget left fails before its first model call.

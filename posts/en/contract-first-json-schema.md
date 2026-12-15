@@ -193,7 +193,7 @@ Once the contract is stable enough:
 - integration tests can start earlier
 - consumer services can develop against the contract without waiting for a fully deployed provider
 
-The shared artifact narrows uncertainty enough for concurrent work. Backend, frontend, QA, and consuming services no longer have to wait for a deployed provider before making progress.
+The shared artifact narrows uncertainty enough for concurrent work. Frontend, QA, and consuming services no longer have to wait for a deployed provider before making progress.
 
 ## CI keeps the contract authoritative
 

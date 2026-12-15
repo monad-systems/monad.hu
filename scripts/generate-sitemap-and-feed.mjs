@@ -13,14 +13,12 @@ const postsDir = path.join(process.cwd(), 'posts');
 const STATIC_PAGES = [
   '/',
   '/platform-modernization-review',
+  '/legacy-system-modernization',
   '/posts',
   '/privacy',
 ];
 // Pages generated only under /hu, with no English version.
-const HUNGARIAN_ONLY_PAGES = [
-  '/helyi-automatizalas',
-  '/legacy-rendszer-modernizacio',
-];
+const HUNGARIAN_ONLY_PAGES = ['/helyi-automatizalas'];
 
 const toUrl = (basePath, locale) => {
   const cleanBasePath = basePath === '/' ? '' : basePath;

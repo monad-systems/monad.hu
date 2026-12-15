@@ -93,7 +93,7 @@ Moving from on the loop to out of it costs more, and the cost falls on the platf
 - **An audit trail:** every action attributable to a run, kept somewhere the run cannot edit.
 - **A stop switch:** one place to halt all unattended work, tested before it is needed.
 
-Our own records show why the first two items come first. Roughly a third of the runs our factory has finished ended in failure, and those runs account for about a third of everything it has spent. About one run in seven has no cost recorded at all. A per-run ceiling shows neither figure. Both appear only when someone counts across runs. We noticed how much money we had burnt for nothing only when the factory's dashboard gained metrics for the quality of runs.
+Our own records show why the first two items come first. Roughly a third of the runs our factory has finished ended in failure, and those runs account for about a third of everything it has spent. About one run in seven has no cost recorded at all. A per-run ceiling shows none of these figures. They appear only when someone counts across runs. We noticed how much money we had burnt for nothing only when the factory's dashboard gained metrics for the quality of runs.
 
 The time saved on manual work gets spent on this list. The trade pays off for work that recurs weekly or daily. For a task that comes up twice a year, building the supervision costs more than doing the task.
 

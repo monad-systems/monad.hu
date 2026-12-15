@@ -593,7 +593,8 @@ export default function PlatformModernizationReview() {
         commitmentLead:
           'Lightweight participation so the review stays fast, accurate, and practical.',
         nextEyebrow: 'Process',
-        nextLead: 'From the start of the review to the finished roadmap in two weeks.',
+        nextLead:
+          'From the start of the review to the finished roadmap in two weeks.',
         proofEyebrow: 'Proof',
         proofTitle: 'Example outcomes from similar work',
         scenarioLabel: 'Scenario',
@@ -1181,14 +1182,22 @@ export default function PlatformModernizationReview() {
               </div>
             ))}
           </div>
-          {isHu && (
+          {isHu ? (
             <p style={{ margin: '2rem 0 0', lineHeight: 1.6 }}>
               Ha a megvalósításban is számítanának ránk, a{' '}
-              <Link href="/hu/legacy-rendszer-modernizacio">
+              <Link href="/hu/legacy-system-modernization">
                 legacy rendszerek modernizációjáról szóló oldalon
               </Link>{' '}
               leírtuk, milyen lehetőségek vannak, és hogyan zajlik a fokozatos
               kiváltás.
+            </p>
+          ) : (
+            <p style={{ margin: '2rem 0 0', lineHeight: 1.6 }}>
+              If you would like our help with the implementation too, the{' '}
+              <Link href="/legacy-system-modernization">
+                legacy system modernization page
+              </Link>{' '}
+              describes the options and how a gradual replacement works.
             </p>
           )}
         </div>
