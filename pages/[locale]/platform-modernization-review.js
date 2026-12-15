@@ -524,7 +524,7 @@ export default function PlatformModernizationReview() {
         excludedLabel: 'Nem tartalmazza',
         triggersEyebrow: 'Gyakori jelek',
         triggersLead:
-          'Ha ezek közül kettő vagy több ismerős, a review már a roadmap elkészülte előtt megtérül.',
+          'Ha ezek közül kettő vagy több ismerős, érdemes elvégezni a review-t.',
         whatsIncludedEyebrow: 'Mit tartalmaz',
         whatsIncludedTitle: 'A review négy szakasza',
         whatsIncludedLead:
@@ -539,7 +539,7 @@ export default function PlatformModernizationReview() {
         commitmentLead:
           'Kevés időt kérünk, hogy a review gyors, pontos és gyakorlatias maradjon.',
         nextEyebrow: 'Folyamat',
-        nextLead: 'Az első hívástól a kész roadmapig legfeljebb két hét.',
+        nextLead: 'A review kezdetétől a kész roadmapig két hét.',
         proofEyebrow: 'Referenciák',
         proofTitle: 'Példák hasonló munkák eredményeiből',
         scenarioLabel: 'Helyzet',
@@ -578,7 +578,7 @@ export default function PlatformModernizationReview() {
         excludedLabel: 'Not included',
         triggersEyebrow: 'Common Triggers',
         triggersLead:
-          'If two or more of these feel familiar, a software engineering review will pay for itself before the roadmap is even finished.',
+          'If two or more of these feel familiar, an architecture review is worth doing.',
         whatsIncludedEyebrow: "What's Included",
         whatsIncludedTitle: 'Four phases, zero fluff',
         whatsIncludedLead:
@@ -593,7 +593,7 @@ export default function PlatformModernizationReview() {
         commitmentLead:
           'Lightweight participation so the review stays fast, accurate, and practical.',
         nextEyebrow: 'Process',
-        nextLead: 'From first call to finished roadmap in two weeks or less.',
+        nextLead: 'From the start of the review to the finished roadmap in two weeks.',
         proofEyebrow: 'Proof',
         proofTitle: 'Example outcomes from similar work',
         scenarioLabel: 'Scenario',

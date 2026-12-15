@@ -565,7 +565,7 @@ export default function Home() {
         engageWhen: 'Mikor segít',
         engageOutcome: 'Az eredmény',
         whyTitlePrefix: 'Nem ügynökség,',
-        whyTitleAccent: 'hanem senior partner.',
+        whyTitleAccent: 'senior partner.',
         whyLead:
           'Kis, senior tanácsadócég vagyunk. Nincs account manager, nincs rotáció, nincsenek juniorok, akik az Önök projektjén tanulnak. A felméréstől az éles üzemig ugyanazok a szakemberek dolgoznak.',
         midCtaTitlePrefix: 'Készen állnak',
@@ -583,7 +583,7 @@ export default function Home() {
         aboutLead1:
           'A MONAD az alapítója által vezetett szoftvertanácsadó cég, több mint 20 év gyakorlati mérnöki tapasztalattal összetett, kritikus rendszerekben: banki infrastruktúrában, biztosítási platformokon, állami cloudrendszerekben és gyorsan növekvő termékcégeknél.',
         aboutLead2:
-          'Beépülő senior mérnökként és architektként dolgozunk, nem külső tanácsadóként, aki egy prezentációval távozik. Aki felméri a rendszert, az írja a kódot, építi az infrastruktúrát, és állítja be az observability-t is. Minden együttműködés működő szoftverrel és átadott tudással zárul.',
+          'Beépülő senior mérnökként és architektként dolgozunk, nem külső tanácsadóként, aki egy prezentációval távozik. Aki felméri a rendszert, az írja a kódot, építi az infrastruktúrát, és állítja be az observability-t is. A fejlesztési projektek működő szoftverrel és átadott tudással zárulnak.',
         aboutValues: [
           {
             title: 'Spec-first fejlesztés',
@@ -696,7 +696,7 @@ export default function Home() {
         aboutLead1:
           'MONAD is a founder-led software consultancy with over 20 years of hands-on engineering experience across complex, high-stakes systems — from banking infrastructure and insurance platforms to government cloud and high-growth product companies.',
         aboutLead2:
-          'We work as embedded senior engineers and architects, not as external advisors who leave you with a slide deck. The people who assess your architecture are the same people who write the code, deploy the infrastructure, and set up the observability. Every engagement ends with working software and transferred knowledge.',
+          'We work as embedded senior engineers and architects, not as external advisors who leave you with a slide deck. The people who assess your architecture are the same people who write the code, deploy the infrastructure, and set up the observability. Every implementation project ends with working software and transferred knowledge.',
         aboutValues: [
           {
             title: 'Spec-First Engineering',
