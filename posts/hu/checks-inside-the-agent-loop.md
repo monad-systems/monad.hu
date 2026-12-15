@@ -95,7 +95,7 @@ Minden futásnak költségkerete van. Három korlát közül a legszigorúbb ér
 
 Az újrapróbálkozásoknak is van felső határa. A hét elején egy futásban a modell egy tesztfájl tartalmát írta, és a válasza elérte a kimeneti hosszkorlátot. A harness kétszer kért javítást, aztán leállította a futást. Az egész mindössze néhány percig tartott. Korlát nélkül ugyanez addig ismétlődött volna, amíg el nem fogy a keret.
 
-A költség a loopban gyorsabban nő, mint elsőre gondolnánk, mert a harness minden körben újra elküldi az egész beszélgetést. Ezen a prompt cache segít, ha valóban működik. Nálunk eleinte nem is működött. A többkörös kutatási lépésen mértük meg. A hívások több szolgáltató között oszlottak meg, emiatt a lépés egy futása körülbelül 0,25 dollárba került, a vártnak majdnem a négyszeresébe. Miután a hívásokat egy szolgáltatóhoz kötöttük, a második körtől a prompt tokenjeinek 95–99%-a cache-ből jött. Az első kör körülbelül 0,07 dollárba került, a további körök egyenként 1 cent alatt maradtak.
+A költség a loopban gyorsabban nő, mint elsőre gondolnánk, mert a harness minden körben újra elküldi az egész beszélgetést. Ezen a prompt cache segít, ha valóban működik. Nálunk eleinte nem is működött. A többkörös kutatási lépésen mértük meg. A hívások több szolgáltató között oszlottak meg, emiatt a lépés egy futása körülbelül 0,25 dollárba került, a vártnak majdnem a 4x-esébe. Miután a hívásokat egy szolgáltatóhoz kötöttük, a második körtől a prompt tokenjeinek 95–99%-a cache-ből jött. Az első kör körülbelül 0,07 dollárba került, a további körök egyenként 1 cent alatt maradtak.
 
 ## A tool hívása előtt: mihez fér hozzá az agent
 
