@@ -16,7 +16,7 @@ tags:
 
 With agents, teams can now take on rewrites that nobody would have been given the time for before. GitHub, for example, rewrote the Copilot runtime in Rust, a language with a famously strict compiler. Among TypeScript developers, meanwhile, a library called Effect is spreading. With it, a function's type shows which errors to expect and what the function needs to run. Its [monthly npm downloads](https://www.npmjs.com/package/effect) went from 25 million in November 2025 to 290 million in November 2026. Part of that is indirect, of course, because other packages bring it along, and TypeScript's own downloads grew about fourfold over the same period.
 
-People do not usually choose Rust or Effect because code is quick to write in them. If we no longer type most of the code ourselves, it is fair to ask whether it still has to be optimised for people at all.
+People do not usually choose Rust or Effect because code is quick to write in them. If we no longer write most of the code ourselves, it is fair to ask whether it still has to be optimised for people at all.
 
 We think it does, just with a different focus than before. Whether something is comfortable to write does matter less when an agent writes it. But we still have to read it, and we are still the ones responsible for it.
 
@@ -149,7 +149,7 @@ It takes someone who knows the code to review a change properly. In the Harvard 
 
 ## It can start without changing language
 
-If we were starting today in an existing TypeScript codebase, we would do three things first.
+If we took on an existing TypeScript codebase today, we would start with these three steps:
 
 1. Switch on the rules that ban `any` and the non-null assertion, and record the existing cases per file so that their number cannot grow.
 2. Pick a single calculation where a mistake costs money, and write a property-based test for it.
