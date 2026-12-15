@@ -17,7 +17,10 @@ const STATIC_PAGES = [
   '/privacy',
 ];
 // Pages generated only under /hu, with no English version.
-const HUNGARIAN_ONLY_PAGES = ['/helyi-automatizalas'];
+const HUNGARIAN_ONLY_PAGES = [
+  '/helyi-automatizalas',
+  '/legacy-rendszer-modernizacio',
+];
 
 const toUrl = (basePath, locale) => {
   const cleanBasePath = basePath === '/' ? '' : basePath;

@@ -1181,6 +1181,16 @@ export default function PlatformModernizationReview() {
               </div>
             ))}
           </div>
+          {isHu && (
+            <p style={{ margin: '2rem 0 0', lineHeight: 1.6 }}>
+              Ha a megvalósításban is számítanának ránk, a{' '}
+              <Link href="/hu/legacy-rendszer-modernizacio">
+                legacy rendszerek modernizációjáról szóló oldalon
+              </Link>{' '}
+              leírtuk, milyen lehetőségek vannak, és hogyan zajlik a fokozatos
+              kiváltás.
+            </p>
+          )}
         </div>
       </section>
 
