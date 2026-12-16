@@ -45,7 +45,7 @@ A Rust saját szabályaiból, vagyis az ownershipből, a borrowingból és a lif
 
 Egy szigorú fordító tehát sokat segít az agentnek, mert azonnal megmutatja a hiba helyét és okát. Ehhez azonban nem kell Rustra váltani, ilyen visszajelzést egy jól beállított TypeScript-projekt is adhat.
 
-Kifejezetten arról, hogy a fordító visszajelzése mennyit segít egy modellnek, egyelőre kevés kutatás készült. [Ezek egyikében](https://arxiv.org/html/2606.01522) szándékosan elrontott programokat kellett kijavítania egy kisebb modellnek. Ha a type checker legrészletesebb üzeneteit is megkapta, az esetek 53%-ában járt sikerrel, ha kizárólag a tesztek eredményét látta, akkor viszont csak 34%-ában. Egy erősebb modell mindkét esetben 90% fölött teljesített. A szerzők maguk is nagyon korai eredménynek tartják ezt, amelyből szerintük nem lehet általánosítani.
+Kifejezetten arról, hogy a fordító visszajelzése mennyit segít egy modellnek, egyelőre kevés kutatás készült. [Ezek egyikében](https://arxiv.org/html/2606.01522) szándékosan elrontott programokat kellett kijavítania egy kisebb modellnek. Ha a type checker legrészletesebb üzeneteit is megkapta, az esetek 53%-ában járt sikerrel, ha kizárólag a tesztek eredményét látta, akkor viszont csak 34%-ában. Egy erősebb modell mindkét esetben 90% fölött teljesített. Csakhogy amikor a kódban szereplő neveket értelmetlen, kétbetűs nevekre cserélték, ugyanez a modell a legrészletesebb üzenetekkel az esetek 70%-ában, pusztán a tesztek eredménye alapján pedig 63%-ában járt sikerrel. A szerzők maguk is nagyon korai eredménynek tartják ezt, amelyből szerintük nem lehet általánosítani.
 
 ## Ami a típusba belefér, azt ne a review-ban keressük
 
