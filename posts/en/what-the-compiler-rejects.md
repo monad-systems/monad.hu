@@ -45,7 +45,7 @@ Rust's own rules on ownership, borrowing and lifetimes accounted for only 1.7%. 
 
 A strict compiler helps an agent a great deal, then, because it says right away what is wrong and where. That does not take a move to Rust. A well-configured TypeScript project gives the same kind of feedback.
 
-There is still little research on how much compiler feedback helps a model. In one [experiment](https://arxiv.org/html/2606.01522) a smaller model had to repair programs that had been broken on purpose. It succeeded in 53% of the attempts when it saw the type checker's most detailed messages, but in only 34% when all it saw was the test results. A stronger model, however, was above 90% either way. The authors themselves call the result very preliminary and say it cannot be generalised.
+There is still little research on how much compiler feedback helps a model. In one [experiment](https://arxiv.org/html/2606.01522) a smaller model had to repair programs that had been broken on purpose. It succeeded in 53% of the attempts when it saw the type checker's most detailed messages, but in only 34% when all it saw was the test results. A stronger model, however, was above 90% either way. But when the names in the code were replaced with meaningless two-letter ones, the same model succeeded in 70% of the attempts with the most detailed messages and in 63% with the test results alone. The authors themselves call the result very preliminary and say it cannot be generalised.
 
 ## What fits in a type should not be left to review
 
