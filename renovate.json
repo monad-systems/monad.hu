@@ -8,5 +8,13 @@
   "schedule": [
     "before 6am on monday"
   ],
-  "minimumReleaseAge": "3 days"
+  "minimumReleaseAge": "3 days",
+  "packageRules": [
+    {
+      "description": "Next.js accepts only sass ^1 as a peer, so a sass major waits for approval on the dashboard",
+      "matchPackageNames": ["sass"],
+      "matchUpdateTypes": ["major"],
+      "dependencyDashboardApproval": true
+    }
+  ]
 }
