@@ -3,7 +3,12 @@ import Link from 'next/link';
 import { LOCALES, localizePath, useTranslation } from '../../lib/i18n';
 import en from '../../lib/legacy-modernization/en';
 import hu from '../../lib/legacy-modernization/hu';
-import { SITE_URL, getCanonicalUrl, organizationJsonLd } from '../../lib/site';
+import {
+  SITE_URL,
+  getCanonicalUrl,
+  getPageOgImage,
+  organizationJsonLd,
+} from '../../lib/site';
 import HeroStack from '../../components/HeroStack';
 import Layout from '../../components/Layout';
 
@@ -94,6 +99,7 @@ export default function LegacyModernizationPage() {
     <Layout
       title={content.title}
       description={content.description}
+      ogImage={getPageOgImage('legacy-system-modernization', locale)}
       jsonLd={[organizationJsonLd, serviceJsonLd]}
     >
       {/* ── Hero ── */}

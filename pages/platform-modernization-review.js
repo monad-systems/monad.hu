@@ -1,7 +1,12 @@
 import Link from 'next/link';
 import HeroStack from '../components/HeroStack';
 import Layout from '../components/Layout';
-import { SITE_URL, getCanonicalUrl, organizationJsonLd } from '../lib/site';
+import {
+  SITE_URL,
+  getCanonicalUrl,
+  getPageOgImage,
+  organizationJsonLd,
+} from '../lib/site';
 
 /* ── Inline Icons ── */
 function CheckIcon(props) {
@@ -270,6 +275,7 @@ export default function PlatformModernizationReview() {
       title="Custom Software Engineering Review — MONAD SYSTEMS"
       description={PAGE_DESCRIPTION}
       ogDescription="A focused software architecture review that maps your bottlenecks, risks, and a prioritized roadmap for custom software engineering delivery."
+      ogImage={getPageOgImage('platform-modernization-review', 'en')}
       jsonLd={[organizationJsonLd, serviceJsonLd]}
     >
       {/* ── Hero ── */}

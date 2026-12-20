@@ -13,11 +13,11 @@ import {
   useTranslation,
 } from '../lib/i18n';
 import {
-  DEFAULT_OG_IMAGE,
   FEED_PATH,
   SITE_DESCRIPTION,
   SITE_NAME,
   getCanonicalUrl,
+  getPageOgImage,
 } from '../lib/site';
 
 const SocialIconGithub = () => (
@@ -60,7 +60,8 @@ export default function Layout({
   ogTitle,
   ogDescription,
   ogType = 'website',
-  ogImage = DEFAULT_OG_IMAGE,
+  // Defaults to the homepage card of the page's canonical locale.
+  ogImage,
   jsonLd,
   // False on a page showing English text under /hu (untranslated post), so the
   // English URL stays canonical and no Hungarian alternate is advertised.
@@ -96,6 +97,7 @@ export default function Layout({
       ? routeLocale
       : 'en';
   const canonicalUrl = getCanonicalUrl(basePath, canonicalLocale);
+  const shareImage = ogImage ?? getPageOgImage('home', canonicalLocale);
   const jsonLdItems = [].concat(jsonLd ?? []);
 
   const resolveHref = (href) => {
@@ -189,14 +191,20 @@ export default function Layout({
           content={canonicalLocale === 'hu' ? 'hu_HU' : 'en_US'}
         />
         <meta property="og:url" content={canonicalUrl} />
-        <meta property="og:image" content={ogImage.url} />
-        <meta property="og:image:width" content={String(ogImage.width)} />
-        <meta property="og:image:height" content={String(ogImage.height)} />
-        <meta property="og:image:type" content={ogImage.type} />
+        <meta property="og:image" content={shareImage.url} />
+        <meta property="og:image:width" content={String(shareImage.width)} />
+        <meta property="og:image:height" content={String(shareImage.height)} />
+        <meta property="og:image:type" content={shareImage.type} />
+        {shareImage.alt ? (
+          <meta property="og:image:alt" content={shareImage.alt} />
+        ) : null}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={shareTitle} />
         <meta name="twitter:description" content={shareDescription} />
-        <meta name="twitter:image" content={ogImage.url} />
+        <meta name="twitter:image" content={shareImage.url} />
+        {shareImage.alt ? (
+          <meta name="twitter:image:alt" content={shareImage.alt} />
+        ) : null}
         {noIndex ? (
           <meta name="robots" content="noindex" />
         ) : (

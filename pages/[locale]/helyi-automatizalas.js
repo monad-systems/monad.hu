@@ -3,7 +3,12 @@ import { useState } from 'react';
 
 import HeroStack from '../../components/HeroStack';
 import Layout from '../../components/Layout';
-import { SITE_URL, getCanonicalUrl, organizationJsonLd } from '../../lib/site';
+import {
+  SITE_URL,
+  getCanonicalUrl,
+  getPageOgImage,
+  organizationJsonLd,
+} from '../../lib/site';
 
 // Pricing rule agreed by the owner on 2026-10-06: the first process costs two
 // thirds of the client's measured first-year saving, so it pays back in about
@@ -332,6 +337,7 @@ export default function LocalAutomation() {
     <Layout
       title="Helyszíni folyamatautomatizálás Gödöllőn és környékén — MONAD SYSTEMS"
       description="Egy délelőtt alatt a helyszínen felmérjük, mennyi papírmunkát lehet automatizálni Önöknél, és néhány napon belül már használható eszköz van a kezükben a folyamataik gördülékenyebb működéséhez. Számlák, szállítólevelek, rendelések. Az ár az első évi megtakarítás kétharmada."
+      ogImage={getPageOgImage('helyi-automatizalas', 'hu')}
       jsonLd={[organizationJsonLd, serviceJsonLd]}
       hungarianOnly
     >

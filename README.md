@@ -76,6 +76,14 @@ Notes:
   replacing one, run `node scripts/generate-cover-webp.mjs` and commit the `.webp` it writes next to it; the page
   serves the WebP (about a fifth of the size) when it exists and the JPEG otherwise.
 
+## Share cards
+
+Pages that are not posts get their link preview from `getPageOgImage(page, locale)` in `lib/site.js`. The cards
+are 1200×630 PNGs in `public/images/share/`, one per page and language, each with alt text in its own language.
+A page without its own card gets the homepage card of its canonical locale: `og_1200_630.png` in English,
+`images/share/home-hu.png` in Hungarian. LinkedIn and Facebook cache previews, so give a changed card a new file
+name or re-scrape the page in their post inspectors.
+
 ## Fonts
 
 Open Sans is the one webfont, self-hosted from `styles/fonts/` and declared in `styles/fonts.css` with a
