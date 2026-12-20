@@ -4,7 +4,12 @@ import { useRouter } from 'next/router';
 import HeroStack from '../../components/HeroStack';
 import Layout from '../../components/Layout';
 import { LOCALES, useTranslation } from '../../lib/i18n';
-import { SITE_URL, getCanonicalUrl, organizationJsonLd } from '../../lib/site';
+import {
+  SITE_URL,
+  getCanonicalUrl,
+  getPageOgImage,
+  organizationJsonLd,
+} from '../../lib/site';
 
 /* ── Inline Icons ── */
 function CheckIcon(props) {
@@ -624,6 +629,7 @@ export default function PlatformModernizationReview() {
     <Layout
       title={copy.pageTitle}
       description={copy.pageDescription}
+      ogImage={getPageOgImage('platform-modernization-review', locale)}
       jsonLd={[organizationJsonLd, serviceJsonLd]}
     >
       {/* ── Hero ── */}
