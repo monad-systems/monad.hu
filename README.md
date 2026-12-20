@@ -75,6 +75,8 @@ Notes:
 - The `image` cover (a 1200×630 JPEG in `public/images/posts/`) is also the Open Graph image. After adding or
   replacing one, run `node scripts/generate-cover-webp.mjs` and commit the `.webp` it writes next to it; the page
   serves the WebP (about a fifth of the size) when it exists and the JPEG otherwise.
+- A translated cover sits next to the English one as `<slug>-<locale>.jpg` (for example `<slug>-hu.jpg`) and needs no
+  front matter change: the translated post uses it when the file exists and the English cover otherwise.
 
 ## Share cards
 
