@@ -4,6 +4,7 @@ import { useRouter } from 'next/router';
 import HeroStack from '../../components/HeroStack';
 import Layout from '../../components/Layout';
 import { LOCALES, useTranslation } from '../../lib/i18n';
+import { SITE_URL, getCanonicalUrl, organizationJsonLd } from '../../lib/site';
 
 /* ── Inline Icons ── */
 function CheckIcon(props) {
@@ -606,8 +607,25 @@ export default function PlatformModernizationReview() {
           'This review is a standalone engagement. Implementation support is optional and only discussed if you ask for it.',
       };
 
+  const pageUrl = getCanonicalUrl('/platform-modernization-review', locale);
+  const serviceJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${pageUrl}#service`,
+    name: copy.heroTitle,
+    serviceType: isHu ? 'Architektúrareview' : 'Software architecture review',
+    areaServed: isHu ? { '@type': 'Country', name: 'Magyarország' } : 'EU',
+    url: pageUrl,
+    provider: { '@id': `${SITE_URL}/#organization` },
+    description: copy.pageDescription,
+  };
+
   return (
-    <Layout title={copy.pageTitle} description={copy.pageDescription}>
+    <Layout
+      title={copy.pageTitle}
+      description={copy.pageDescription}
+      jsonLd={[organizationJsonLd, serviceJsonLd]}
+    >
       {/* ── Hero ── */}
       <section
         className="relative overflow-hidden"

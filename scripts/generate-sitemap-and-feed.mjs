@@ -2,6 +2,7 @@ import { existsSync } from 'node:fs';
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import matter from 'gray-matter';
+import { getModifiedDate } from '../lib/git-dates.mjs';
 
 // Keep in sync with SITE_URL and getCanonicalPath in lib/site.js.
 const SITE_URL = 'https://monad.hu';
@@ -62,6 +63,13 @@ const readPosts = async () => {
         metaDescription: data.metaDescription || data.lead || '',
         tags: Array.isArray(data.tags) ? data.tags : [],
         hasHungarian,
+        // Per-locale last change, from git: the sitemap's <lastmod>.
+        modified: {
+          en: getModifiedDate(data.date, path.join(englishDir, fileName)),
+          ...(hasHungarian
+            ? { hu: getModifiedDate(huData.date || data.date, huPath) }
+            : {}),
+        },
         hu: huData && {
           title: huData.title,
           metaDescription: huData.metaDescription || huData.lead || '',
@@ -73,7 +81,7 @@ const readPosts = async () => {
   return posts.sort((a, b) => (a.date < b.date ? 1 : -1));
 };
 
-const sitemapEntry = ({ basePath, locales, lastmod }) => {
+const sitemapEntry = ({ basePath, locales, lastmod = {} }) => {
   // A Hungarian-only page has no English counterpart to point x-default at.
   const alternates = locales.includes('en')
     ? [
@@ -84,12 +92,13 @@ const sitemapEntry = ({ basePath, locales, lastmod }) => {
         `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${toUrl(basePath, 'en')}" />`,
       ].join('')
     : '';
-  const lastmodTag = lastmod ? `\n    <lastmod>${lastmod}</lastmod>` : '';
+  const lastmodTag = (locale) =>
+    lastmod[locale] ? `\n    <lastmod>${lastmod[locale]}</lastmod>` : '';
 
   return locales
     .map(
       (locale) => `  <url>
-    <loc>${toUrl(basePath, locale)}</loc>${lastmodTag}${alternates}
+    <loc>${toUrl(basePath, locale)}</loc>${lastmodTag(locale)}${alternates}
   </url>`,
     )
     .join('\n');
@@ -107,7 +116,7 @@ const buildSitemap = (posts) => {
       sitemapEntry({
         basePath: `/posts/${post.id}`,
         locales: post.hasHungarian ? ['en', 'hu'] : ['en'],
-        lastmod: post.date,
+        lastmod: post.modified,
       }),
     ),
   ];

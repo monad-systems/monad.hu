@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import HeroStack from '../components/HeroStack';
 import Layout from '../components/Layout';
+import { SITE_URL, getCanonicalUrl, organizationJsonLd } from '../lib/site';
 
 /* ── Inline Icons ── */
 function CheckIcon(props) {
@@ -247,12 +248,29 @@ const nextSteps = [
   },
 ];
 
+const PAGE_DESCRIPTION =
+  'A focused software architecture review that identifies your highest-impact bottlenecks and gives you a concrete execution roadmap. From MONAD SYSTEMS.';
+const PAGE_URL = getCanonicalUrl('/platform-modernization-review', 'en');
+
+const serviceJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  '@id': `${PAGE_URL}#service`,
+  name: 'Custom Software Engineering Review',
+  serviceType: 'Software architecture review',
+  areaServed: 'EU',
+  url: PAGE_URL,
+  provider: { '@id': `${SITE_URL}/#organization` },
+  description: PAGE_DESCRIPTION,
+};
+
 export default function PlatformModernizationReview() {
   return (
     <Layout
       title="Custom Software Engineering Review — MONAD SYSTEMS"
-      description="A focused software architecture review that identifies your highest-impact bottlenecks and gives you a concrete execution roadmap. From MONAD SYSTEMS."
+      description={PAGE_DESCRIPTION}
       ogDescription="A focused software architecture review that maps your bottlenecks, risks, and a prioritized roadmap for custom software engineering delivery."
+      jsonLd={[organizationJsonLd, serviceJsonLd]}
     >
       {/* ── Hero ── */}
       <section
