@@ -13,7 +13,7 @@
     "altcha": "^3.2.4",
     "dompurify": "^3.4.16",
     "gray-matter": "^4.0.3",
-    "mermaid": "^12.2.0",
+    "mermaid": "^13.0.0",
     "next": "^16.4.6",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
